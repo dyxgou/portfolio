@@ -2,19 +2,30 @@
 import Picture from "@/components/Picture.astro";
 
 interface Props {
-  image: string;
+  image?: string;
   title: string;
-  role?: string;
   time: `${string} - ${string}`;
 }
 
-const { image, title, role, time } = Astro.props;
+const { image, title, time } = Astro.props;
 ---
 
-<article class="flex-1 flex items-center justify-between gap-4">
-  <Picture src={image} alt="experience" size={40} class="md:w-[50px]" />
-  <span class="text-black/90 flex-1">{title}</span>
+<article class="w-full">
+  {
+    image && (
+      <Picture src={image} alt="experience" size={40} class="md:w-12.5" />
+    )
+  }
 
-  {role && <p class="fraunces">{role}</p>}
-  <p class="text-neutral-500 fraunces ml-3">{time}</p>
+  <div class="w-full mb-5 flex flex-col sm:flex-row justify-between">
+    <span class="fraunces text-2xl">{title}</span>
+
+    <p class="text-neutral-500 fraunces">{time}</p>
+  </div>
+
+  <p
+    class="border-l-2 pl-5 w-full lg:w-1/2 xl:w-2/5 rounded-lg border-slate-500 prose-sm md:prose text-neutral-600 prose-strong:text-slate-900"
+  >
+    <slot />
+  </p>
 </article>

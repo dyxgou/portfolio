@@ -11,18 +11,20 @@ import Experience from "./Experience.astro";
   <section
     class="w-full flex flex-col gap-5 mt-10 mb-15 inter text-bae md:text-2xl appear"
   >
-    <Experience
-      image="/duck.webp"
-      title="Particular Programming Teacher"
-      time="2020 - NOW"
-    />
-    <Experience
-      image="/duck.webp"
-      title="Freelance Software Developer"
-      time="2025 - 2026"
-    />
+    <Experience title="Particular Programming Teacher" time="2020 - 2025">
+      Teaching programming fundamentals to students on a private basis since
+      2020.
+    </Experience>
 
-    <div class="w-full rounded-full bg-stone-500/30 h-[1px]"></div>
+    <Experience title="Freelance Software Developer" time="2025 - 2026">
+      Designed and built a full-stack school <strong>management platform</strong
+      > from scratch, currently running in production across a conglomerate of schools.
+      Sole developer — <strong>handled architecture</strong>, backend
+      implementation, <strong>database design</strong>, and deployment end to
+      end.
+    </Experience>
+
+    <div class="w-full rounded-full bg-stone-500/30 h-px"></div>
   </section>
 
   <h2 class="fraunces tracking-tighter text-4xl md:text-5xl my-7 appear">
