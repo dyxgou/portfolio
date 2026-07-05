@@ -2,6 +2,7 @@
 @plugin "@tailwindcss/typography";
 @import "./lexer.css";
 @import "./infrastructure.css";
+@import "./parser.css";
 
 :root {
   --reveal-time: 100ms;

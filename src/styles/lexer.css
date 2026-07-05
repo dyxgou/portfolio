@@ -148,3 +148,11 @@
 .extracted-token[data-token-kind="NUMBER"] {
   @apply bg-cyan-500/20 border border-cyan-500/40;
 }
+
+.extracted-token[data-token-kind="EX"] {
+  @apply bg-rose-500/20 border border-rose-500/40;
+
+  & > span:first-of-type {
+    @apply text-rose-800;
+  }
+}

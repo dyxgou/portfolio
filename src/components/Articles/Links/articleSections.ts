@@ -45,7 +45,7 @@ const articleSections: Record<Sections, ArticleSection> = {
   },
   parser: {
     chapter: 5,
-    title: "Using a Lexer to create a Parser (Coming Soon...)",
+    title: "Using a Lexer to create a Parser",
     href: getRedisHREF("parser"),
     subtitle: "Converting our Tokens into an Abstract Syntax Tree",
   },

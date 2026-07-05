@@ -89,8 +89,10 @@ class CommandLexer {
   #lookupIdent(literal: string): Tokens {
     const SET_LITERAL = "SET";
     const INCRBY_LITERAL = "INCRBY";
+    const EX_LITERAL = "EX";
 
     if (literal === SET_LITERAL) return Tokens.SET;
+    if (literal === EX_LITERAL) return Tokens.EX;
     if (literal === INCRBY_LITERAL) return Tokens.INCRBY;
 
     return Tokens.IDENTIFIER;

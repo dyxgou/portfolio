@@ -1,0 +1,32 @@
+---
+import Chevron from "@/assets/Chevron.astro";
+---
+
+<ol class="code preface-list ml-6 space-y-0.5 flex-1">
+  <li>
+    <details>
+      <summary class="list-none font-medium flex gap-2 items-center">
+        <Chevron />
+        Introduction
+      </summary>
+    </details>
+  </li>
+  <li>
+    <details class="preface-list">
+      <summary
+        class="list-none select-none cursor-pointer flex gap-2 items-center"
+      >
+        <Chevron />
+        Introduction
+      </summary>
+      <ol class="list-decimal ml-11 font-light text-sm">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+        <li>Item 4</li>
+        <li>Item 5</li>
+        <li>Item 6</li>
+      </ol>
+    </details>
+  </li>
+</ol>

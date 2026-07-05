@@ -1,0 +1,23 @@
+---
+import CloseIcon from "@/assets/articles/close.svg";
+
+interface Props {
+  title: string;
+}
+---
+
+<header
+  class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-slate-300"
+>
+  <h3
+    class="code font-semibold text-xs uppercase tracking-wider text-slate-500"
+  >
+    {Astro.props.title}
+  </h3>
+  <button
+    class="text-slate-500 hover:text-foreground cursor-pointer transition-colors duration-200 hover:text-blue-300"
+    aria-label="Close table of contents"
+  >
+    <CloseIcon />
+  </button>
+</header>

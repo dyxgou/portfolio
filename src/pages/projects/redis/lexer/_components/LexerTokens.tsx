@@ -12,7 +12,7 @@ const LexerTokens: FunctionalComponent<LexerTokensProps> = ({ command }) => {
   const tokens = useMemo(() => getTokens(new CommandLexer(command)), []);
 
   return (
-    <section className="w-full min-h-20 my-10 flex flex-wrap gap-2 justify-center items-center">
+    <section className="min-h-20 my-10 flex flex-wrap gap-2 justify-center items-center">
       {tokens.map((token, index) => (
         <ExtractedToken token={token} index={index} />
       ))}

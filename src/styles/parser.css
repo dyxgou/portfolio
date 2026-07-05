@@ -1,0 +1,20 @@
+@property --token-anchor-name {
+  syntax: "*";
+  inherits: true;
+  initial-value: --none;
+}
+
+:root {
+  --token-anchor-name: --SET-TOKENS;
+}
+
+.token-anchor {
+  anchor-name: var(--token-anchor-name);
+}
+
+.token-placement {
+  position: absolute;
+  position-anchor: var(--token-anchor-name);
+  position-area: top center;
+  translate: 0 -10px;
+}

@@ -7,6 +7,9 @@ enum Tokens {
   SET,
   INCRBY,
 
+  // Args
+  EX,
+
   // Values
   IDENTIFIER,
   NUMBER,
@@ -19,6 +22,8 @@ tokenKindsToString.set(Tokens.INCRBY, "INCRBY");
 
 tokenKindsToString.set(Tokens.IDENTIFIER, "IDENTIFIER");
 tokenKindsToString.set(Tokens.NUMBER, "NUMBER");
+
+tokenKindsToString.set(Tokens.EX, "EX");
 
 export class Token {
   #kind: Tokens;
