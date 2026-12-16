@@ -1,25 +1,27 @@
 ---
-import { Image } from "astro:assets";
 import Section from "@/layouts/Section.astro";
 import Title from "./Title.astro";
 import Projects from "./Projects.astro";
 import Mail from "@/assets/Mail.astro";
+import Galaxy from "./Galaxy.tsx";
 ---
 
 <Section class="mb-1">
-  <footer class="w-full h-svh lg:h-225 relative grid place-items-center">
-    <Image
-      class="absolute top-0 left-0 w-full h-full object-cover rounded-3xl saturate-150"
-      src="/images/footer.webp"
-      alt="footer"
-      width={3445}
-      height={2297}
-    />
-    <div class="absolute top-0 left-0 w-full h-full rounded-3xl bg-dots"></div>
-    <div
-      class="bg-linear-to-t from-black/70 from-10% to-transparent absolute top-0 left-0 w-full h-full rounded-3xl"
-    >
+  <footer class="bg-black w-full h-svh lg:h-225 relative grid place-items-center">
+    <div style={{ width: '100%', height: '900px', position: 'absolute' }}>
+      <Galaxy
+        client:visible
+        density={1.4}
+        glowIntensity={0.58}
+        flareIntensity={0.8}
+        starSpeed={0.5}
+        mouseRepulsion
+        clickWarp={false}
+        starColors={["#ffffff","#ffd9a3","#a8c8ff"]}
+        twinkleIntensity={0.51}
+      />
     </div>
+
     <Projects />
 
     <div class="z-10 flex flex-col items-center gap-15">
