@@ -1,5 +1,5 @@
 ---
-import Picture from "@/components/Picture.astro";
+import { Image } from "astro:assets";
 
 interface Props {
   image?: string;
@@ -11,20 +11,23 @@ const { image, title, time } = Astro.props;
 ---
 
 <article class="w-full">
-  {
-    image && (
-      <Picture src={image} alt="experience" size={40} class="md:w-12.5" />
-    )
-  }
 
   <div class="w-full mb-5 flex flex-col sm:flex-row justify-between">
-    <span class="fraunces text-2xl">{title}</span>
+    <div class="flex gap-2 items-center">
+      {
+        image && (
+          <Image src={image} alt="experience" width={30} height={30} />
+        )
+      }
+
+      <span class="fraunces text-2xl">{title}</span>
+    </div>
 
     <p class="text-neutral-500 fraunces">{time}</p>
   </div>
 
   <p
-    class="border-l-2 pl-5 w-full lg:w-1/2 xl:w-2/5 rounded-lg border-slate-500 prose-sm md:prose text-neutral-600 prose-strong:text-slate-900"
+      class="border-l-2 pl-5 w-full xl:w-2/3 rounded-lg border-slate-500 prose-sm md:prose lg:prose-lg text-neutral-600 prose-strong:text-slate-900"
   >
     <slot />
   </p>
