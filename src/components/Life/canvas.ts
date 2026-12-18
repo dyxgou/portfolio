@@ -133,44 +133,16 @@ export class Canvas {
 		const width = this.board.clientWidth;
 		const height = this.board.clientHeight;
 		if (!width || !height) return;
-		const left = this.desktop.matches ? width * 0.5 : 0;
-		const top = this.desktop.matches ? 0 : height * 0.62;
-		const availableWidth = width - left;
-		const availableHeight = height - top;
 		const minColumns = this.pattern.width + gridPadding;
 		const minRows = this.pattern.height + gridPadding;
-		this.cellSize = Math.min(
-			maxCellSize,
-			availableWidth / minColumns,
-			availableHeight / minRows,
-		);
+		this.cellSize = Math.min(maxCellSize, width / minColumns, height / minRows);
 
-		const columns = Math.max(minColumns, Math.ceil(width / this.cellSize));
-		const rows = Math.max(minRows, Math.ceil(height / this.cellSize));
-		const inset = gridPadding / 2;
-		const origin = {
-			x: Math.max(
-				inset,
-				Math.min(
-					columns - this.pattern.width - inset,
-					Math.round(
-						(left + availableWidth / 2) / this.cellSize -
-							this.pattern.width / 2,
-					),
-				),
-			),
-			y: Math.max(
-				inset,
-				Math.min(
-					rows - this.pattern.height - inset,
-					Math.round(
-						(top + availableHeight / 2) / this.cellSize -
-							this.pattern.height / 2,
-					),
-				),
-			),
-		};
-		this.resizeLife(columns, rows, origin);
+		const columns = Math.ceil(width / this.cellSize);
+		const rows = Math.ceil(height / this.cellSize);
+		this.resizeLife(columns, rows, {
+			x: Math.floor((columns - this.pattern.width) / 2),
+			y: Math.floor((rows - this.pattern.height) / 2),
+		});
 
 		const scale = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
 		this.board.width = Math.round(width * scale);
@@ -184,7 +156,6 @@ export class Canvas {
 			0,
 		);
 		this.hover = this.pointerStart = undefined;
-		this.board.style.cursor = "";
 		this.render();
 	}
 
@@ -255,10 +226,14 @@ export class Canvas {
 	private mouseCell(event: PointerEvent) {
 		if (!this.desktop.matches || event.pointerType !== "mouse") return;
 		const bounds = this.board.getBoundingClientRect();
-		const x = Math.floor((event.clientX - bounds.left) / this.cellSize);
-		const y = Math.floor((event.clientY - bounds.top) / this.cellSize);
-		if (x >= 0 && x < this.life.width && y >= 0 && y < this.life.height)
-			return { x, y };
+		const x = event.clientX - bounds.left;
+		const y = event.clientY - bounds.top;
+		if (x < 0 || x >= bounds.width || y < 0 || y >= bounds.height) return;
+
+		return {
+			x: Math.floor(x / this.cellSize),
+			y: Math.floor(y / this.cellSize),
+		};
 	}
 
 	private bindControls(resetButton: HTMLButtonElement) {
@@ -266,7 +241,6 @@ export class Canvas {
 			const point = this.mouseCell(event);
 			if (point?.x === this.hover?.x && point?.y === this.hover?.y) return;
 			this.hover = point;
-			this.board.style.cursor = this.hover ? "crosshair" : "";
 			this.render();
 		});
 

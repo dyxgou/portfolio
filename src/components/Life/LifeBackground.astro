@@ -1,8 +1,30 @@
+---
+const HORIZONTAL_MASK_START = 43;
+const HORIZONTAL_MASK_OPAQUE = 67;
+const VERTICAL_MASK_START = 62;
+const VERTICAL_MASK_OPAQUE = 94;
+
+const relativeStop = (start: number, stop: number) =>
+	`${((stop - start) / (100 - start)) * 100}%`;
+---
+
 <canvas
 	data-hero-life
 	tabindex="-1"
 	aria-label="Game of Life. Use the arrow keys to move and Space to toggle a cell."
-	class="absolute inset-0 h-full w-full mask-[linear-gradient(to_bottom,transparent_62%,black_94%)] outline-none hero:mask-[linear-gradient(to_right,transparent_43%,black_67%)]"
+	style={{
+		"--life-top": `${VERTICAL_MASK_START}%`,
+		"--life-left": `${HORIZONTAL_MASK_START}%`,
+		"--life-vertical-fade": relativeStop(
+			VERTICAL_MASK_START,
+			VERTICAL_MASK_OPAQUE,
+		),
+		"--life-horizontal-fade": relativeStop(
+			HORIZONTAL_MASK_START,
+			HORIZONTAL_MASK_OPAQUE,
+		),
+	}}
+	class="life-canvas"
 ></canvas>
 
 <script>
@@ -27,3 +49,33 @@ for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
 	Canvas.mount(canvas, pattern);
 }
 </script>
+
+<style>
+.life-canvas {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: calc(100% - var(--life-top));
+	mask-image: linear-gradient(
+		to bottom,
+		transparent,
+		black var(--life-vertical-fade)
+	);
+	outline: none;
+}
+
+/* Matches the hero breakpoint in global.css. */
+@media (min-width: 56.25rem) {
+	.life-canvas {
+		width: calc(100% - var(--life-left));
+		height: 100%;
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			black var(--life-horizontal-fade)
+		);
+		cursor: crosshair;
+	}
+}
+</style>

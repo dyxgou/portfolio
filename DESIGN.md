@@ -25,8 +25,8 @@ Keep the five-cell glider beside the greeting and the short square-cell underlin
 
 - **Use explicit breakpoint sizes for the headline.** Use 48px at the base size, 50px from the hero breakpoint, 60px from `xl` and 72px from `2xl`. The step at half-screen width keeps the role from filling the text column with three oversized lines. Explicit sizes are easier for Alejandro to read and maintain.
 - **Switch the composition at 900px.** Use the `hero` breakpoint defined as `56.25rem` in `src/styles/global.css`. At and above it, the introduction occupies the left half and the pattern sits on the right. Below it, leave room for the pattern beneath the introduction. Keep the CSS layout, canvas placement, mask and mouse hint aligned to this breakpoint.
-- **Keep the field full-bleed within the hero.** The hero has a `100svh` minimum and can grow with the content. Its text gutters step from 16px to 24px to 40px. The tighter left gutter leaves more room for the simulation.
-- **Use the gradient to protect readability.** Fade the field toward the copy while keeping it continuous across the hero. On wide screens, use the left-to-right mask with stops at 43% and 67%. On narrow screens, use the top-to-bottom mask with stops at 62% and 94%. The grid stays editable in faded regions.
+- **Run the field to the visible edges of the hero.** The hero has a `100svh` minimum and can grow with the content. Its text gutters step from 16px to 24px to 40px. The tighter left gutter leaves more room for the simulation.
+- **Use the gradient to protect readability.** Fade the field toward the copy. On wide screens, start the canvas at 43% of the hero width and reach full opacity at 67%. On narrow screens, start at 62% of the hero height and reach full opacity at 94%. The named constants in `LifeBackground.astro` define the stops. Keep the canvas sizing calculations and gradient declarations in the component’s scoped CSS. The desktop canvas has a crosshair and supports editing throughout the fade.
 
 <!-- Alejandro: “i prefer to use media queries over the size text” and “not put all of that left padding so that we could have enough space for the simulation to happen”. -->
 
@@ -59,7 +59,7 @@ Keep hero colors in the Tailwind `@theme` block in `src/styles/global.css`. The 
 ## Game of Life
 
 - **Choose one random `.rle` pattern from `src/components/Life/Games` on page load.** Load and parse only the selected file. Reset restores the selected seed. The simulation advances one Conway generation every 200ms while playing.
-- **Use the RLE header dimensions as the minimum board size.** Add 10 cells to each dimension, giving the 54×54 pattern a minimum 64×64 board. Fill the canvas edge to edge by adding rows or columns as needed. Keep cells square and preserve the visual center of the pattern on resize. Carry forward cells that fit inside the resized board.
+- **Use the RLE header dimensions as the minimum board size.** Add 10 cells to each dimension, giving the 54×54 pattern a minimum 64×64 board. Measure the visible canvas and round up the column and row counts to cover its edges. Keep cells square and preserve the visual center of the pattern on resize. Carry forward cells that fit inside the resized board.
 - **Keep editing direct.** A desktop left-click toggles one cell, including in the faded grid. Draw feedback immediately with a brief outline. On keyboard focus, arrow keys move the cell cursor, Space toggles the cell and Tab exits. Keep the foreground links and controls usable.
 - **Keep mobile playback usable.** Retain Play, Pause and Reset and preserve native scrolling. Touch editing is a later decision.
 - **Keep file decoding, simulation and rendering separate.** `parser.ts` exports the stateless, single-pass RLE decoder with module-level helpers. `life.ts` owns the Conway rules and bit-packed state. The `Canvas` class in `canvas.ts` owns rendering, resizing and input.
