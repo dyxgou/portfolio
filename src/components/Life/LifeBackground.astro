@@ -2,12 +2,12 @@
 	data-hero-life
 	tabindex="-1"
 	aria-label="Game of Life. Use the arrow keys to move and Space to toggle a cell."
-	class="absolute inset-0 h-full w-full mask-[linear-gradient(to_bottom,transparent_62%,black_94%)] outline-none md:mask-[linear-gradient(to_right,transparent_43%,black_67%)]"
+	class="absolute inset-0 h-full w-full mask-[linear-gradient(to_bottom,transparent_62%,black_94%)] outline-none hero:mask-[linear-gradient(to_right,transparent_43%,black_67%)]"
 ></canvas>
 
 <script>
 import { Canvas } from "./canvas";
-import circleText from "./Games/circle1.rle?raw";
+import circleText from "./Games/upward_ship.rle?raw";
 import { parseRle } from "./parser";
 
 const rleFiles = import.meta.glob<string>("./Games/hero.rle", {
@@ -15,7 +15,7 @@ const rleFiles = import.meta.glob<string>("./Games/hero.rle", {
 	import: "default",
 	eager: true,
 });
-const pattern = parseRle(rleFiles["./Games/hero.rle"] ?? circleText);
+const pattern = parseRle(rleFiles["./Games/"] ?? circleText);
 
 for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
 	"[data-hero-life]",

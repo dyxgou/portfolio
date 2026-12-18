@@ -15,7 +15,8 @@ const arrowOffsets: Record<string, readonly [number, number] | undefined> = {
 };
 
 export class Canvas {
-	private readonly desktop = matchMedia("(min-width: 48rem)");
+	// Matches the hero breakpoint in global.css.
+	private readonly desktop = matchMedia("(min-width: 56.25rem)");
 	private readonly reducedMotion = matchMedia(
 		"(prefers-reduced-motion: reduce)",
 	);

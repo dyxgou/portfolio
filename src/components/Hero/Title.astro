@@ -4,64 +4,92 @@ const nextGlider = [3, 5, 7, 8, 10];
 ---
 
 <div class="text-start text-life-ink">
-  <p class="pointer-events-auto group inline-flex min-h-7 items-center gap-3 fraunces text-3xl leading-tight font-light">
-    Hey, I’m Alejandro.
-    <span aria-hidden="true" class="relative inline-block h-5 w-4 shrink-0 text-life-cell">
-      <span class="absolute inset-0 grid grid-cols-3 grid-rows-4 gap-px group-hover:invisible">
-        {Array.from({ length: 12 }, (_, i) => <span class:list={[glider.includes(i) && "bg-current"]} />)}
-      </span>
-      <span class="invisible absolute inset-0 grid grid-cols-3 grid-rows-4 gap-px group-hover:visible">
-        {Array.from({ length: 12 }, (_, i) => <span class:list={[nextGlider.includes(i) && "bg-current"]} />)}
-      </span>
-    </span>
-  </p>
+	<p
+		class="pointer-events-auto group inline-flex min-h-7 items-center gap-3 fraunces text-3xl leading-tight font-light"
+	>
+		Hey, I’m Alejandro.
+		<span
+			aria-hidden="true"
+			class="relative inline-block h-5 w-4 shrink-0 text-life-cell"
+		>
+			<span
+				class="absolute inset-0 grid grid-cols-3 grid-rows-4 gap-px group-hover:invisible"
+			>
+				{Array.from({ length: 12 }, (_, i) => (
+					<span class:list={[glider.includes(i) && "bg-current"]} />
+				))}
+			</span>
+			<span
+				class="invisible absolute inset-0 grid grid-cols-3 grid-rows-4 gap-px group-hover:visible"
+			>
+				{Array.from({ length: 12 }, (_, i) => (
+					<span class:list={[nextGlider.includes(i) && "bg-current"]} />
+				))}
+			</span>
+		</span>
+	</p>
 
-  <h1 class="title-entrance pointer-events-auto mt-3 w-fit fraunces text-5xl md:text-7xl leading-tight tracking-tight">
-    Forward Deployed
-    <span class="inline-block">
-      Engineer
-      <span aria-hidden="true" data-life-accent class="mt-2 flex gap-0.5
-        text-life-cell data-active:text-life-ink">
-        <span class="size-1.5 bg-current"></span>
-        <span class="size-1.5 bg-current"></span>
-        <span class="size-1.5"></span>
-        <span class="size-1.5 bg-current"></span>
-        <span class="size-1.5 bg-current"></span>
-        <span class="size-1.5 bg-current"></span>
-      </span>
-    </span>
-  </h1>
+	<h1
+		class="title-entrance pointer-events-auto mt-3 w-fit fraunces text-5xl hero:text-[3.125rem] xl:text-6xl 2xl:text-7xl leading-tight tracking-tight"
+	>
+		Forward Deployed
+		<span class="inline-block">
+			Engineer
+			<span
+				aria-hidden="true"
+				data-life-accent
+				class="title-underline mt-2 flex w-fit gap-0.5 text-life-cell data-active:text-life-ink"
+			>
+				<span class="size-1.5 bg-current"></span>
+				<span class="size-1.5 bg-current"></span>
+				<span class="size-1.5"></span>
+				<span class="size-1.5 bg-current"></span>
+				<span class="size-1.5 bg-current"></span>
+				<span class="size-1.5 bg-current"></span>
+			</span>
+		</span>
+	</h1>
 
-  <p class="pointer-events-auto mt-5 w-fit inter text-lg leading-normal text-pretty text-life-secondary">
-    I’m obsessed with how things work.
-  </p>
+	<p
+		class="pointer-events-auto mt-5 w-fit inter text-lg leading-normal text-pretty text-life-secondary"
+	>
+		I’m obsessed with how things work.
+	</p>
 </div>
 
 <style>
-  .title-entrance {
-    animation: title-enter 280ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
+.title-entrance {
+	animation: title-enter 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
 
-  @keyframes title-enter {
-    from {
-      opacity: 0.65;
-      transform: translateX(-24px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
+.title-underline {
+	animation: underline-reveal 500ms ease-out 250ms backwards;
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    .title-entrance {
-      animation-name: title-fade;
-      animation-duration: 100ms;
-    }
-  }
+@keyframes underline-reveal {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
 
-  @keyframes title-fade {
-    from { opacity: 0.65; }
-    to { opacity: 1; }
-  }
+@keyframes title-enter {
+	from {
+		opacity: 0.65;
+		transform: translateX(max(-40px, -0.6em));
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.title-entrance,
+	.title-underline {
+		animation: none;
+	}
+}
 </style>

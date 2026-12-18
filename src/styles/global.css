@@ -9,6 +9,7 @@
 }
 
 @theme {
+  --breakpoint-hero: 56.25rem;
   --color-life-paper: #ffffff;
   --color-life-ink: #111111;
   --color-life-secondary: #525252;

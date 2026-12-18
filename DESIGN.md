@@ -1,108 +1,67 @@
-# Alejandro Páez · Portfolio design guide
+# Alejandro Páez · Hero design guide
 
-Working draft · Light mode · First application: homepage hero
+## Intent
 
-## What visitors should take away
+The hero should feel like a mathematics paper in light mode. White paper, dark text and a faint square grid give the Game of Life a place in the composition. The simulation reflects Alejandro’s interest in mathematics and gives visitors something to explore after they read the introduction.
 
-Alejandro is a Forward Deployed Engineer specializing in full-stack development. He works with clients, makes architectural decisions and ships working systems. His curiosity about mathematics shapes how he builds software.
+<!-- Alejandro: “I want the portfolio to have a look about how mathematical papers are written, which is with white paper and black letters.” -->
 
-Conway’s Game of Life is the central visual idea. A visitor can read the introduction and contact Alejandro immediately. Someone who stays a little longer can change the simulation and see the consequences of a small decision.
+## Copy and hierarchy
 
-## Design decisions and rationale
-
-| Decision | Assessment | Constraint for the first draft |
+| Position | Copy | Visual priority |
 | --- | --- | --- |
-| Left-align the introduction | Keep. A stable left edge makes the name and role easy to scan while the eye can follow patterns on the right. | Use one continuous field. Leave clear space behind the copy as lines wrap. |
-| Use white graph paper and black type | Keep. It recalls a mathematics paper and gives the grid a purpose. | Keep grid lines faint. Reserve the darkest ink for the words and primary action. |
-| Make Life the full hero background | Keep. It shows Alejandro’s interest in mathematics through something visitors can explore. | Concentrate activity on the right. Remove meteors and pulsing type so only the simulation moves. |
-| Preserve the introduction and all four actions | Keep. Visitors should understand the role and reach the work or contact Alejandro without exploring the simulation. | Give Contact me visual priority. Keep GitHub, LinkedIn and Resume visible and easy to scan. |
-| Create one cell per mouse click | Keep with immediate feedback. An isolated cell dies at the next generation, sometimes before a visitor sees it. | Show the edit immediately and retain a brief outline at the clicked position. Offer Pause for building patterns. |
-| Defer touch editing | Keep. A phone needs room for both reading and scrolling. | Ship a responsive layout with normal scrolling and usable controls before experimenting with touch input. |
+| Greeting | Hey, I’m Alejandro. | Second |
+| Headline | Forward Deployed Engineer | First |
+| Motto | I’m obsessed with how things work. | Third |
 
-Light mode comes first. Revisit the palette after seeing the monochrome draft. Dark mode and the Redis article are outside this pass.
+Use Fraunces for the greeting and role. Use Inter for the motto, nav and controls. Keep the role as the single H1 and let it wrap naturally. Keep the copy left-aligned and vertically centered. The role stays broad enough to reflect Alejandro’s work across software engineering, including backend development. The motto carries the personal point of view.
 
-## Proposed visual system
+Keep the five-cell glider beside the greeting and the short square-cell underline beneath **Engineer**. The glider takes one discrete step on hover. The cell motifs carry the Game of Life into the typography.
 
-Treat these values as starting points for the first visual draft. Review them together on a narrow phone and a laptop before adopting them across the site.
+<!-- Alejandro: “I want that the first thing that is noticed is the forward deployment engineer title and my name.” -->
+<!-- Alejandro: “I think that it is redundant to put the full stack development.” -->
 
-| Role | Starting value | Application |
+## Layout and typography
+
+- **Use explicit breakpoint sizes for the headline.** Use 48px at the base size, 50px from the hero breakpoint, 60px from `xl` and 72px from `2xl`. The step at half-screen width keeps the role from filling the text column with three oversized lines. Explicit sizes are easier for Alejandro to read and maintain.
+- **Switch the composition at 900px.** Use the `hero` breakpoint defined as `56.25rem` in `src/styles/global.css`. At and above it, the introduction occupies the left half and the pattern sits on the right. Below it, leave room for the pattern beneath the introduction. Keep the CSS layout, canvas placement, mask and mouse hint aligned to this breakpoint.
+- **Keep the field full-bleed within the hero.** The hero has a `100svh` minimum and can grow with the content. Its text gutters step from 16px to 24px to 40px. The tighter left gutter leaves more room for the simulation.
+- **Use the gradient to protect readability.** Fade the field toward the copy while keeping it continuous across the hero. On wide screens, use the left-to-right mask with stops at 43% and 67%. On narrow screens, use the top-to-bottom mask with stops at 62% and 94%. The grid stays editable in faded regions.
+
+<!-- Alejandro: “i prefer to use media queries over the size text” and “not put all of that left padding so that we could have enough space for the simulation to happen”. -->
+
+## Color and controls
+
+Keep hero colors in the Tailwind `@theme` block in `src/styles/global.css`. The canvas reads the same semantic tokens.
+
+| Token | Value | Role |
 | --- | --- | --- |
-| Paper | `#FFFFFF` | Page and hero surface |
-| Ink | `#111111` | Headings, prose, primary action and focus rings |
-| Secondary ink | `#525252` | Captions and supporting text |
-| Grid | `#EBEBEB` | Decorative graph lines and section rules |
-| Live cells | `#757575` | Active field away from the copy |
-| Action Blue | `#2F5BEA` | Color selected for called to action
+| `--color-life-paper` | `#FFFFFF` | Paper and nav surface |
+| `--color-life-ink` | `#111111` | Headline and primary button |
+| `--color-life-secondary` | `#525252` | Supporting text and nav |
+| `--color-life-grid` | `#EBEBEB` | Grid lines |
+| `--color-life-cell` | `#757575` | Live cells and cell motifs |
 
-Define semantic colors once in the existing Tailwind `@theme` block in `src/styles/global.css`. Start with scoped names such as `--color-life-paper` and `--color-life-cell`. Read the resolved CSS properties in the canvas renderer. Keep palette values out of TypeScript and component markup. Leave shared article colors untouched. A warmer paper and muted orange cells remain an optional later comparison.
+- **Keep the hero monochrome.** Use a black **Contact me** button with white text and a 10px corner radius. Link it to the existing email address and place it below the motto. Save the cobalt accent for later design work.
+- **Keep the nav airy and shallow.** Put the Colombia label on the left and GitHub, LinkedIn and Resume on the right. Let the links wrap on narrow screens. Use 28px horizontal gaps at the base size and 36px from `sm`. Keep each link at least 44px high. Use horizontal padding on the nav surface at `sm` and above. The link targets supply the vertical space.
 
-Use the existing font assets. Set the role in Fraunces Semibold at 36–72px with tight leading. Use a smaller Fraunces Light greeting and Inter for the supporting line. Use Inter at 17–20px with 1.5 line height for prose and controls. Reserve Source Code Pro at 13–14px for actual simulation data or code. Keep paragraphs around 60–70 characters wide.
+<!-- Alejandro: “the main colors are going to be the white and black” and “give it some separation and remove the masive py-n because it doesn't look proportional”. -->
 
-Use an 8px spacing unit, 16px phone gutters and 24–40px wider hero gutters. The field spans the full hero width. Use square cells, fine rules, flat surfaces and 4px corners on controls. Avoid enclosing every section in a separate rounded panel.
+## Motion
 
-## Hero composition
+- **Animate the role once on entry.** Slide from `translateX(max(-40px, -0.6em))` to its resting position and fade from 65% to full opacity over 400ms. Use `cubic-bezier(0.23, 1, 0.32, 1)`. The longer entrance makes the movement easier to notice. Keep the greeting, motto and contact button steady during it.
+- **Give “Engineer” a second beat.** Reveal the existing cell underline from left to right with `clip-path` over 500ms using `ease-out`. Start 250ms into the headline entrance. Leave the underline visible after it finishes so the emphasis persists.
+- **Show the settled title and underline immediately with reduced motion.** The simulation starts paused. Let each generation supply the board's movement and keep the canvas free of an additional entrance effect.
+- **Keep the motion rules together in scoped CSS in `src/components/Hero/Title.astro`.** Put keyframes, timing and the reduced-motion override in the same style block. Keep Tailwind in the markup for layout and typography. Alejandro finds the animation easier to read in CSS.
 
-### Reading order
+<!-- Alejandro: “it takes too short to be even noticed” and “it is easier to read using the normal CSS guideline”. -->
 
-1. **Header.** Keep the Colombia label. Align GitHub, LinkedIn and Resume on the right as quiet text links with generous targets. Preserve the URLs in `src/components/Nav.astro` and the existing PDF.
-2. **Introduction.** Center the introduction vertically within the hero and keep the copy left-aligned at every width. Set the greeting above the role. Give the role the strongest visual weight, then the greeting and the supporting line. Use a five-cell glider by the name and a short cell underline beneath the role. Preserve the conversational greeting and avoid interrupting the sentence with logos.
-3. **Contact.** Place one black Contact me button with lightly rounded corners under the introduction, linked to `mailto:alejandrofullstack@proton.me`. Retain Copy email beside it with an accessible label and confirmation. Consolidate the duplicate email links.
-4. **Simulation.** Let the most active patterns occupy the open right side. Keep Pause / Play and Reset close to the field at its lower edge. Label the playback action “Play” when paused to distinguish it from the résumé link.
+## Game of Life
 
-Suggested copy, with line breaks determined by available width:
+- **Start from `src/components/Life/Games/circle1.rle`.** A `hero.rle` file in that directory overrides the default. Reset restores the selected seed. The simulation advances one Conway generation every 200ms while playing.
+- **Use the RLE header dimensions as the minimum board size.** Add 10 cells to each dimension, giving the 54×54 pattern a minimum 64×64 board. Fill the canvas edge to edge by adding rows or columns as needed. Keep cells square and preserve the visual center of the pattern on resize. Carry forward cells that fit inside the resized board.
+- **Keep editing direct.** A desktop left-click toggles one cell, including in the faded grid. Draw feedback immediately with a brief outline. On keyboard focus, arrow keys move the cell cursor, Space toggles the cell and Tab exits. Keep the foreground links and controls usable.
+- **Keep mobile playback usable.** Retain Play, Pause and Reset and preserve native scrolling. Touch editing is a later decision.
+- **Keep file decoding, simulation and rendering separate.** `parser.ts` exports the stateless, single-pass RLE decoder with module-level helpers. `life.ts` owns the Conway rules and bit-packed state. The `Canvas` class in `canvas.ts` owns rendering, resizing and input.
 
-> Hey, I’m Alejandro.
->
-> **Forward Deployed Engineer**
->
-> I’m obsessed with how things work.
-
-### Full-height hero
-
-Let the simulation fill the hero’s entire `Section` from edge to edge. Give the hero a minimum height of `100svh`, accounting for outer page padding, and let it grow with the content. Size the canvas to the section so it ends where Projects begins. Keep this sizing local to the hero.
-
-A full field makes the page feel like one sheet of graph paper. A right-only canvas would create a visible split. To keep the introduction prominent, seed most movement in the right half and leave only faint grid lines near the left margin.
-
-### Reading area
-
-Fade the grid and cells to white around the actual text and control bounds. Continue computing the whole field underneath. Allow editing throughout the grid, including the faded area. Use a soft transition so the field reads as one sheet of paper. Let content determine minimum hero height so enlarged text can expand it.
-
-### Phones
-
-Keep the copy left-aligned. Let the three links wrap onto a second header row instead of inheriting the current hidden mobile navigation. Leave a shallow open area below the contact action where visitors can watch the same simulation. Keep Play, Pause and Reset available and hide mouse-specific hints. Preserve native scrolling and zoom.
-
-For later exploration, try a larger logical grid with one cell per tap first. A second option is an explicit drawing mode with a small brush. Test a fixed footprint before adapting it to contact width, which varies across devices. Keep the brush opt-in so ordinary scrolling never changes the board.
-
-## Simulation behavior
-
-- **Opening frame.** Start with a few recognizable patterns, including a glider with open space ahead. Use a repeatable seed so Reset restores the same composition. Check that the first minute stays interesting without becoming dense.
-- **Pace.** Start at one discrete generation every 400ms. No pointer trails or automatic changes on hover.
-- **Desktop editing.** Show a subtle outline over the target square and a short cue, “Click to toggle a cell.” One click flips a cell between alive and dead. Never seed a whole pattern from a click. Ignore drags, text selection and foreground controls.
-- **Feedback.** Render immediately. Keep a thin outline for about 300ms even if the cell dies. The outline is separate from simulation state. Never change the rules or pause automatically. While paused, edits persist until playback resumes.
-- **Keyboard.** Offer a focusable field with a visible cell cursor. Arrow keys move it, Space toggles a cell and Tab exits. Handle keys only while the field has focus. Give playback and reset controls visible focus and targets of at least 44px square.
-- **Motion preferences.** Start paused for reduced motion. Pause computation offscreen or in a hidden tab. Resume only if previously running. Never announce each generation to screen readers.
-- **Fallback.** Without JavaScript, the introduction and links remain usable. Hide unavailable simulation controls.
-
-## Carrying the identity through the portfolio
-
-Reuse the type hierarchy, white surface, square geometry and whitespace. Keep continuous motion concentrated in the hero. Project imagery and writing should have room to stand on their own. A small static glider can sign the footer. Use it sparingly.
-
-Keep the existing About Me passage connecting mathematics, Redis and language development. Ask Alejandro what he first saw in Life that changed his approach to programming before writing that story in his voice.
-
-## Implementation notes for the first draft
-
-The current canvas draws a short strip. Each 400ms redraw toggles random bits. Preserve the compact Uint32Array representation in src/components/Canvas/grid.ts and separate initialization, generation updates and rendering.
-
-Read all eight neighbors from the current board. A live cell survives with two or three neighbors. A dead cell becomes live with exactly three. Write into a cleared second bitset and swap once per generation. Validate with a stable block, a period-two blinker and a glider that moves one diagonal cell after four generations.
-
-Size the grid to the hero container. Reallocate both buffers when the row or column count changes and preserve the overlapping area. Keep display pixel density independent of the logical grid. Scope the new behavior to the hero because Projects also uses the current Canvas component.
-
-## First draft review
-
-- Can a visitor read the name, role and personal phrase without waiting for the field to move?
-- Are GitHub, LinkedIn, Resume and Contact me accessible on narrow screens and with enlarged text?
-- Is Life recognizable at first glance, with space to track a glider away from the text?
-- Can a visitor see a single click take effect even just before a generation changes?
-- Does the page still work with motion reduced and with JavaScript disabled?
-
-Review the static composition first. Tune cell scale, contrast and pace against a running board before extending this system to other sections.
+<!-- Alejandro: “the amount of cells should be as minimum as the game file specifies” and “keep the gradient but let me edit all of the blocks”. -->
