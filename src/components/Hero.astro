@@ -2,78 +2,50 @@
 import Section from "@/layouts/Section.astro";
 import Title from "@/components/Title.astro";
 import Nav from "@/components/Nav.astro";
-import Canvas from "@/components/Canvas/Canvas.astro";
-import Meteors from "@/components/Meteors/Meteors.tsx";
-import Mail from "@/assets/Mail.astro";
-import Copy from "@/assets/Copy.astro";
-import Check from "@/assets/Check.astro";
+import LifeBackground from "@/components/Life/LifeBackground.astro";
 ---
 
-<Section class="flex flex-col justify-between items-center gap-10 relative">
-  <Nav />
-  <div class="w-full h-full absolute motion-reduce:hidden">
-    <Meteors
-      client:load
-      amout={15}
-      minDelay={0.2}
-      maxDelay={1.2}
-      minDuration={2}
-      maxDuration={30}
-      angle={215}
-    />
-  </div>
-  <Title />
-
-  <div class="flex items-center gap-3">
-    <a
-      href="mailto:alejandrofullstack@proton.me"
-      class="group overflow-y-hidden appear inter text-center text-xl text-white p-4 rounded-2xl bg-linear-to-b from-[#ff6d2c] from-5% to-action to-20% shadow-glow border border-action"
-    >
-      <span class="transition-all duration-500 group-hover:blur-xs"
-        >Send me an Email</span
-      >
-      <Mail
-        class="transition-transform text-white duration-300 absolute inset-0 translate-y-10 m-auto group-hover:translate-y-0"
-      />
-    </a>
-
-    <button
-      id="copy-email-btn"
-      aria-label="Copy Mail"
-      name="Copy Mail"
-      data-had-copied={false}
-      class="copy-email focus:border-action appear inter text-center text-xl
-      text-white p-4 rounded-2xl bg-linear-to-b from-[#ff6d2c] from-5%
-      transition-all to-action to-20% border border-action shadow-glow
-      cursor-pointer overflow-hidden"
-    >
-      <Copy />
-      <Check
-        class="size-6 text-emerald-100 transition-all opacity-0 absolute inset-0 m-auto duration-300 translate-y-12"
-      />
-    </button>
-  </div>
-
-  <Canvas />
+<Section
+	class="bg-life-paper relative isolate grid min-h-svh grid-rows-[auto_1fr_auto] overflow-hidden"
+>
+	<LifeBackground />
+	<Nav />
+	<div
+		class="pointer-events-none relative flex items-center px-4 py-16 sm:px-6 lg:px-10"
+	>
+		<div class="max-w-152 md:w-1/2">
+			<Title />
+			<a
+				href="mailto:alejandrofullstack@proton.me"
+				class="pointer-events-auto mt-7 inline-flex min-h-11 items-center rounded-[10px] bg-life-ink px-5 font-(family-name:--font-inter) text-sm font-semibold text-white motion-safe:transition-colors hover:bg-life-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-life-ink"
+			>
+				Contact me
+			</a>
+		</div>
+	</div>
+	<div
+		class="pointer-events-none relative flex min-h-24 items-end justify-end px-4 pb-3 sm:px-6 lg:px-10"
+	>
+		<div
+			data-life-controls
+			hidden
+			class="pointer-events-auto rounded-sm bg-life-paper px-2 inter text-xs text-life-secondary"
+		>
+			<span class="sr-only md:not-sr-only">Click to toggle a cell.</span>
+			<button
+				type="button"
+				data-life-play
+				class="min-h-11 min-w-11 px-2 hover:underline"
+			>
+				Pause
+			</button>
+			<button
+				type="button"
+				data-life-reset
+				class="min-h-11 min-w-11 px-2 hover:underline"
+			>
+				Reset
+			</button>
+		</div>
+	</div>
 </Section>
-
-<script>
-  const COPY_EMAIL_BUTTON_ID = "copy-email-btn";
-  const ATTR_NAME = "data-had-copied";
-  const EMAIL = "alejandrofullstack@proton.me";
-
-  const copyEmailBtn = document.getElementById(
-    COPY_EMAIL_BUTTON_ID,
-  ) as HTMLButtonElement;
-
-  copyEmailBtn.addEventListener("click", async (e) => {
-    e.preventDefault();
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-    } catch (e) {
-      alert(e);
-    }
-
-    copyEmailBtn.setAttribute(ATTR_NAME, String(true));
-  });
-</script>

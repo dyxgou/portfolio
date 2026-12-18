@@ -5,14 +5,11 @@ import Hero from "@/components/Hero.astro";
 import AboutMe from "@/components/AboutMe/AboutMe.astro";
 import Profile from "@/components/Profile/Profile.astro";
 import ContactMe from "@/components/ContactMe/ContactMe.astro";
-import CanvasProvider from "@/components/Canvas/CanvasProvider.astro";
 ---
 
 <Layout title="Alejandro's Portfolio">
-  <CanvasProvider class="flex flex-col gap-2">
-    <Hero />
-    <Projects />
-  </CanvasProvider>
+  <Hero />
+  <Projects />
   <AboutMe />
   <Profile />
   <ContactMe />

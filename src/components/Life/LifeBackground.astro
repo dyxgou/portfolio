@@ -1,0 +1,25 @@
+<canvas
+	data-hero-life
+	tabindex="-1"
+	aria-label="Game of Life. Use the arrow keys to move and Space to toggle a cell."
+	class="absolute inset-0 h-full w-full mask-[linear-gradient(to_bottom,transparent_62%,black_94%)] outline-none md:mask-[linear-gradient(to_right,transparent_43%,black_67%)]"
+></canvas>
+
+<script>
+import { Canvas } from "./canvas";
+import blinkerText from "./Games/blinker.txt?raw";
+import gliderText from "./Games/glider.txt?raw";
+import { PatternParser } from "./parser";
+
+const parser = new PatternParser();
+const patterns = {
+	glider: parser.parse(gliderText),
+	blinker: parser.parse(blinkerText),
+};
+
+for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
+	"[data-hero-life]",
+)) {
+	Canvas.mount(canvas, patterns);
+}
+</script>

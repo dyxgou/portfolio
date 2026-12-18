@@ -9,18 +9,18 @@
 }
 
 @theme {
+  --color-life-paper: #ffffff;
+  --color-life-ink: #111111;
+  --color-life-secondary: #525252;
+  --color-life-grid: #ebebeb;
+  --color-life-cell: #757575;
+  --color-hero-action: #2f5bea;
+  --color-hero-action-hover: #214acb;
   --color-background: #262626;
   --color-default: #0f0f0f;
   --color-action: #ff5833;
   --color-technology: #313336;
   --color-grey: #ededed;
-  --underline-transparent: underline transparent;
-  --shadow-glow: #ffffff 0px -10px 25px -12px inset;
-  --shadow-nav:
-    rgba(0, 0, 0, 0.19) 0px 0.602187px 1.32481px -1.5px,
-    rgba(0, 0, 0, 0.158) 0px 2.28853px 5.03477px -3px,
-    rgba(0, 0, 0, 0.022) 0px 10px 22px -4.5px;
-  --animate-meteor: meteor 5s linear infinite;
   --animate-ping-fire: ping-fire 600ms cubic-bezier(1, 0.58, 0.9, 0.47) infinite
     alternate;
 }
@@ -28,7 +28,6 @@
 .fraunces {
   font-family: var(--font-fraunces), serif;
   font-optical-sizing: auto;
-  font-weight: 300;
   font-style: normal;
   font-variation-settings:
     "SOFT" 50,

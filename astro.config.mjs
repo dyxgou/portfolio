@@ -20,14 +20,14 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: "Fraunces",
       cssVariable: "--font-fraunces",
-      weights: [300],
+      weights: [300, 500],
       styles: ["normal"],
     },
     {
       provider: fontProviders.google(),
       name: "Inter",
       cssVariable: "--font-inter",
-      weights: [400],
+      weights: [400, 600],
       styles: ["normal"],
     },
     {

@@ -1,56 +1,33 @@
----
-import { Image } from "astro:assets";
----
-
-<header class="flex w-full justify-between py-10 px-10 lg:px-30 z-10">
-  <div
-    class="flex items-center gap-4 bg-grey text-zinc-800 pr-4 rounded-xl shadow-sm shadow-black/20"
-  >
-    <Image
-      src="/duck.webp"
-      alt="Profile"
-      width={40}
-      decoding="async"
-      loading="lazy"
-      height={40}
-      class="rounded-lg object-cover aspect-square border border-slate-300"
-    />
-    <h2 class="text-base">Colombia 🇨🇴</h2>
-  </div>
-  <nav class="md:flex gap-3 hidden">
-    <ul
-      class="flex shadow-nav rounded-xl py-1 px-4 border border-gray-200 text-sm gap-6 items-center justify-between inter text-stone-500 nav-items"
-    >
-      <li>
-        <a
-          href="/CV Alejandro Paez.pdf"
-          target="_blank"
-          rel="noopener noreferrer">Resume</a
-        >
-      </li>
-      <li>
-        <a
-          href="https://www.linkedin.com/in/diego-alejandro-417357219/"
-          target="_blank"
-          rel="noopener noreferrer">LinkedIn</a
-        >
-      </li>
-      <li>
-        <a
-          href="https://github.com/dyxgou"
-          target="_blank"
-          rel="noopener noreferrer">Github</a
-        >
-      </li>
-    </ul>
-
-    <a
-      href="mailto:alejandrofullstack@proton.me"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="grid place-items-center rounded-[10px] bg-default text-white text-sm py-2.5 px-4 hover:text-black hover:bg-gray-200 transition-colors duration-300"
-    >
-      Email me
-    </a>
-  </nav>
+<header
+	class="pointer-events-none relative flex flex-wrap items-center justify-between gap-x-4 px-4 py-3 inter text-sm text-life-secondary sm:px-6 lg:px-10 mt-3 md:mt-4"
+>
+	<span>Colombia 🇨🇴</span>
+	<nav aria-label="Profile links" class="pointer-events-auto">
+		<ul class="flex flex-wrap gap-x-4 sm:gap-x-6">
+			<li>
+				<a
+					class="inline-flex items-center hover:underline"
+					href="https://github.com/dyxgou"
+					target="_blank"
+					>GitHub</a
+				>
+			</li>
+			<li>
+				<a
+					class="inline-flex items-center hover:underline"
+					href="https://www.linkedin.com/in/diego-alejandro-p%C3%A1ez-porras-417357219/"
+					target="_blank"
+					>LinkedIn</a
+				>
+			</li>
+			<li>
+				<a
+					class="inline-flex items-center hover:underline"
+					href="/CV Alejandro Paez.pdf"
+					target="_blank"
+					>Resume</a
+				>
+			</li>
+		</ul>
+	</nav>
 </header>
