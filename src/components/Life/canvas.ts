@@ -2,6 +2,7 @@ import { Life } from "./life";
 import type { Pattern } from "./parser";
 
 const maxCellSize = 16;
+const gridPadding = 10;
 const generationDelay = 200;
 const editFeedbackDuration = 300;
 const maxPixelRatio = 2;
@@ -25,8 +26,9 @@ export class Canvas {
 	private visible = false;
 	private timer: number | undefined;
 	private feedbackTimer: number | undefined;
-	private life = new Life(1, 1);
+	private life: Life;
 	private cellSize = maxCellSize;
+	private seedOrigin: Cell | undefined;
 	private hover: Cell | undefined;
 	private edited: Cell | undefined;
 	private cursor: Cell | undefined;
@@ -62,60 +64,54 @@ export class Canvas {
 		palette: CSSStyleDeclaration,
 		private readonly pattern: Pattern,
 	) {
+		this.life = new Life(
+			pattern.width + gridPadding,
+			pattern.height + gridPadding,
+		);
 		this.line = palette.getPropertyValue("--color-life-grid");
 		this.ink = palette.getPropertyValue("--color-life-ink");
 		this.cellColor = palette.getPropertyValue("--color-life-cell");
 	}
 
-	private visibleOrigin(): Cell {
-		return this.desktop.matches
-			? { x: Math.floor(this.life.width * 0.65), y: 0 }
-			: { x: 0, y: Math.floor(this.life.height * 0.8) };
-	}
-
 	private seed() {
 		this.life.clear();
-		const { width, height, liveCells } = this.pattern;
-		const left = this.desktop.matches ? Math.floor(this.life.width / 2) : 0;
-		const top = this.desktop.matches ? 0 : Math.floor(this.life.height * 0.55);
-		const x = Math.max(
-			0,
-			left + Math.floor((this.life.width - left - width) / 2),
-		);
-		const y = Math.max(
-			0,
-			top + Math.floor((this.life.height - top - height) / 2),
-		);
-		for (const [dx, dy] of liveCells) this.life.add(x + dx, y + dy);
+		if (!this.seedOrigin) return;
+		for (const [x, y] of this.pattern.liveCells) {
+			this.life.add(x + this.seedOrigin.x, y + this.seedOrigin.y);
+		}
 	}
 
 	private render() {
 		const { cellSize } = this;
 		const width = this.life.width * cellSize;
 		const height = this.life.height * cellSize;
-		this.ctx.clearRect(0, 0, width, height);
+		this.ctx.clearRect(0, 0, this.board.clientWidth, this.board.clientHeight);
 		this.ctx.strokeStyle = this.line;
-		this.ctx.lineWidth = 1;
+		this.ctx.lineWidth = Math.min(1, cellSize / 4);
 		this.ctx.beginPath();
-		for (let x = 0.5; x < width; x += cellSize) {
+		for (let column = 0; column <= this.life.width; column++) {
+			const x = column * cellSize;
 			this.ctx.moveTo(x, 0);
 			this.ctx.lineTo(x, height);
 		}
-		for (let y = 0.5; y < height; y += cellSize) {
+		for (let row = 0; row <= this.life.height; row++) {
+			const y = row * cellSize;
 			this.ctx.moveTo(0, y);
 			this.ctx.lineTo(width, y);
 		}
 		this.ctx.stroke();
 
+		const inset = Math.min(1.5, cellSize * 0.15);
+		const fillSize = cellSize - inset * 2;
 		this.ctx.fillStyle = this.cellColor;
 		for (let y = 0; y < this.life.height; y++) {
 			for (let x = 0; x < this.life.width; x++) {
 				if (this.life.alive(x, y))
 					this.ctx.fillRect(
-						x * cellSize + 2,
-						y * cellSize + 2,
-						cellSize - 3,
-						cellSize - 3,
+						x * cellSize + inset,
+						y * cellSize + inset,
+						fillSize,
+						fillSize,
 					);
 			}
 		}
@@ -124,10 +120,10 @@ export class Canvas {
 		for (const point of [this.hover, this.edited, this.cursor]) {
 			if (point)
 				this.ctx.strokeRect(
-					point.x * cellSize + 1.5,
-					point.y * cellSize + 1.5,
-					cellSize - 2,
-					cellSize - 2,
+					point.x * cellSize + inset,
+					point.y * cellSize + inset,
+					fillSize,
+					fillSize,
 				);
 		}
 	}
@@ -136,6 +132,45 @@ export class Canvas {
 		const width = this.board.clientWidth;
 		const height = this.board.clientHeight;
 		if (!width || !height) return;
+		const left = this.desktop.matches ? width * 0.5 : 0;
+		const top = this.desktop.matches ? 0 : height * 0.62;
+		const availableWidth = width - left;
+		const availableHeight = height - top;
+		const minColumns = this.pattern.width + gridPadding;
+		const minRows = this.pattern.height + gridPadding;
+		this.cellSize = Math.min(
+			maxCellSize,
+			availableWidth / minColumns,
+			availableHeight / minRows,
+		);
+
+		const columns = Math.max(minColumns, Math.ceil(width / this.cellSize));
+		const rows = Math.max(minRows, Math.ceil(height / this.cellSize));
+		const inset = gridPadding / 2;
+		const origin = {
+			x: Math.max(
+				inset,
+				Math.min(
+					columns - this.pattern.width - inset,
+					Math.round(
+						(left + availableWidth / 2) / this.cellSize -
+							this.pattern.width / 2,
+					),
+				),
+			),
+			y: Math.max(
+				inset,
+				Math.min(
+					rows - this.pattern.height - inset,
+					Math.round(
+						(top + availableHeight / 2) / this.cellSize -
+							this.pattern.height / 2,
+					),
+				),
+			),
+		};
+		this.resizeLife(columns, rows, origin);
+
 		const scale = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
 		this.board.width = Math.round(width * scale);
 		this.board.height = Math.round(height * scale);
@@ -147,38 +182,52 @@ export class Canvas {
 			0,
 			0,
 		);
-		const patternWidth = this.desktop.matches ? width * 0.5 : width;
-		const patternHeight = this.desktop.matches ? height : height * 0.45;
-		this.cellSize = Math.max(
-			4,
-			Math.min(
-				maxCellSize,
-				Math.floor(
-					Math.min(
-						patternWidth / (this.pattern.width + 2),
-						patternHeight / (this.pattern.height + 2),
-					),
-				),
-			),
-		);
-		const columns = Math.ceil(width / this.cellSize);
-		const rows = Math.ceil(height / this.cellSize);
-		if (this.life.width !== columns || this.life.height !== rows) {
-			const previous = this.life;
-			this.life = new Life(columns, rows);
-			if (previous.width === 1 && previous.height === 1) {
-				this.seed();
-			} else {
-				for (let y = 0; y < Math.min(rows, previous.height); y++) {
-					for (let x = 0; x < Math.min(columns, previous.width); x++) {
-						if (previous.alive(x, y)) this.life.add(x, y);
-					}
-				}
-			}
-			this.hover = this.edited = undefined;
-			if (this.cursor) this.cursor = this.visibleOrigin();
-		}
+		this.hover = this.pointerStart = undefined;
+		this.board.style.cursor = "";
 		this.render();
+	}
+
+	private resizeLife(columns: number, rows: number, origin: Cell) {
+		const previousOrigin = this.seedOrigin;
+		this.seedOrigin = origin;
+		if (!previousOrigin) {
+			this.life = new Life(columns, rows);
+			this.seed();
+			return;
+		}
+
+		const dx = origin.x - previousOrigin.x;
+		const dy = origin.y - previousOrigin.y;
+		if (
+			columns === this.life.width &&
+			rows === this.life.height &&
+			dx === 0 &&
+			dy === 0
+		)
+			return;
+
+		const previous = this.life;
+		this.life = new Life(columns, rows);
+		for (
+			let y = Math.max(0, -dy);
+			y < Math.min(previous.height, rows - dy);
+			y++
+		) {
+			for (
+				let x = Math.max(0, -dx);
+				x < Math.min(previous.width, columns - dx);
+				x++
+			) {
+				if (previous.alive(x, y)) this.life.add(x + dx, y + dy);
+			}
+		}
+		if (this.cursor) {
+			this.cursor = {
+				x: Math.max(0, Math.min(columns - 1, this.cursor.x + dx)),
+				y: Math.max(0, Math.min(rows - 1, this.cursor.y + dy)),
+			};
+		}
+		this.edited = undefined;
 	}
 
 	private syncPlayback() {
@@ -243,7 +292,10 @@ export class Canvas {
 		});
 
 		this.board.addEventListener("focus", () => {
-			this.cursor = this.visibleOrigin();
+			this.cursor = {
+				x: (this.seedOrigin?.x ?? 0) + Math.floor(this.pattern.width / 2),
+				y: (this.seedOrigin?.y ?? 0) + Math.floor(this.pattern.height / 2),
+			};
 			this.render();
 		});
 
