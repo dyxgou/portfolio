@@ -16,7 +16,7 @@ const nextGlider = [3, 5, 7, 8, 10];
     </span>
   </p>
 
-  <h1 class="pointer-events-auto mt-3 w-fit fraunces text-5xl md:text-7xl leading-tight tracking-tight">
+  <h1 class="title-entrance pointer-events-auto mt-3 w-fit fraunces text-5xl md:text-7xl leading-tight tracking-tight">
     Forward Deployed
     <span class="inline-block">
       Engineer
@@ -36,3 +36,32 @@ const nextGlider = [3, 5, 7, 8, 10];
     I’m obsessed with how things work.
   </p>
 </div>
+
+<style>
+  .title-entrance {
+    animation: title-enter 280ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes title-enter {
+    from {
+      opacity: 0.65;
+      transform: translateX(-24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .title-entrance {
+      animation-name: title-fade;
+      animation-duration: 100ms;
+    }
+  }
+
+  @keyframes title-fade {
+    from { opacity: 0.65; }
+    to { opacity: 1; }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import Section from "@/layouts/Section.astro";
+import Title from "./Title.astro";
+import Nav from "./Nav.astro";
+import LifeBackground from "@/components/Life/LifeBackground.astro";
+import ContactMe from "./ContactMe.astro";
+import Controls from "./Controls.astro";
+---
+
+<Section
+	class="bg-life-paper relative isolate grid min-h-svh grid-rows-[auto_1fr_auto] overflow-hidden"
+>
+	<LifeBackground />
+	<Nav />
+	<div
+		class="pointer-events-none relative flex items-center px-4 py-16 sm:px-6 lg:px-10"
+	>
+		<div class="max-w-152 md:w-1/2">
+			<Title />
+			<ContactMe />
+		</div>
+	</div>
+
+	<Controls />
+</Section>
