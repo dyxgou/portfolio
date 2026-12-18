@@ -58,7 +58,7 @@ Keep hero colors in the Tailwind `@theme` block in `src/styles/global.css`. The 
 
 ## Game of Life
 
-- **Start from `src/components/Life/Games/circle1.rle`.** A `hero.rle` file in that directory overrides the default. Reset restores the selected seed. The simulation advances one Conway generation every 200ms while playing.
+- **Choose one random `.rle` pattern from `src/components/Life/Games` on page load.** Load and parse only the selected file. Reset restores the selected seed. The simulation advances one Conway generation every 200ms while playing.
 - **Use the RLE header dimensions as the minimum board size.** Add 10 cells to each dimension, giving the 54×54 pattern a minimum 64×64 board. Fill the canvas edge to edge by adding rows or columns as needed. Keep cells square and preserve the visual center of the pattern on resize. Carry forward cells that fit inside the resized board.
 - **Keep editing direct.** A desktop left-click toggles one cell, including in the faded grid. Draw feedback immediately with a brief outline. On keyboard focus, arrow keys move the cell cursor, Space toggles the cell and Tab exits. Keep the foreground links and controls usable.
 - **Keep mobile playback usable.** Retain Play, Pause and Reset and preserve native scrolling. Touch editing is a later decision.
