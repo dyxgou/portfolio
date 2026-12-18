@@ -7,19 +7,19 @@
 
 <script>
 import { Canvas } from "./canvas";
-import blinkerText from "./Games/blinker.txt?raw";
-import gliderText from "./Games/glider.txt?raw";
-import { PatternParser } from "./parser";
+import circleText from "./Games/circle1.rle?raw";
+import { parseRle } from "./parser";
 
-const parser = new PatternParser();
-const patterns = {
-	glider: parser.parse(gliderText),
-	blinker: parser.parse(blinkerText),
-};
+const rleFiles = import.meta.glob<string>("./Games/hero.rle", {
+	query: "?raw",
+	import: "default",
+	eager: true,
+});
+const pattern = parseRle(rleFiles["./Games/hero.rle"] ?? circleText);
 
 for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
 	"[data-hero-life]",
 )) {
-	Canvas.mount(canvas, patterns);
+	Canvas.mount(canvas, pattern);
 }
 </script>

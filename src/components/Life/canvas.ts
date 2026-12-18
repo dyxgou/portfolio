@@ -1,7 +1,7 @@
 import { Life } from "./life";
 import type { Pattern } from "./parser";
 
-const cellSize = 20;
+const maxCellSize = 16;
 const generationDelay = 200;
 const editFeedbackDuration = 300;
 const maxPixelRatio = 2;
@@ -26,15 +26,13 @@ export class Canvas {
 	private timer: number | undefined;
 	private feedbackTimer: number | undefined;
 	private life = new Life(1, 1);
+	private cellSize = maxCellSize;
 	private hover: Cell | undefined;
 	private edited: Cell | undefined;
 	private cursor: Cell | undefined;
 	private pointerStart: Cell | undefined;
 
-	static mount(
-		board: HTMLCanvasElement,
-		patterns: { glider: Pattern; blinker: Pattern },
-	) {
+	static mount(board: HTMLCanvasElement, pattern: Pattern) {
 		const context = board.getContext("2d");
 		const hero = board.parentElement;
 		const controls = hero?.querySelector<HTMLElement>("[data-life-controls]");
@@ -48,7 +46,7 @@ export class Canvas {
 			context,
 			play,
 			getComputedStyle(hero),
-			patterns,
+			pattern,
 		);
 		canvas.bindControls(reset);
 		canvas.resize();
@@ -62,7 +60,7 @@ export class Canvas {
 		private readonly ctx: CanvasRenderingContext2D,
 		private readonly playButton: HTMLButtonElement,
 		palette: CSSStyleDeclaration,
-		private readonly patterns: { glider: Pattern; blinker: Pattern },
+		private readonly pattern: Pattern,
 	) {
 		this.line = palette.getPropertyValue("--color-life-grid");
 		this.ink = palette.getPropertyValue("--color-life-ink");
@@ -77,31 +75,22 @@ export class Canvas {
 
 	private seed() {
 		this.life.clear();
-		const origin = this.visibleOrigin();
-		const x = this.desktop.matches
-			? origin.x
-			: Math.floor(this.life.width * 0.25);
-		const y = this.desktop.matches
-			? Math.floor(this.life.height * 0.28)
-			: origin.y;
-		this.placePattern(this.patterns.glider, x, y);
-
-		const oscillatorX = Math.floor(this.life.width * 0.81);
-		const oscillatorY = Math.floor(
-			this.life.height * (this.desktop.matches ? 0.6 : 0.85),
+		const { width, height, liveCells } = this.pattern;
+		const left = this.desktop.matches ? Math.floor(this.life.width / 2) : 0;
+		const top = this.desktop.matches ? 0 : Math.floor(this.life.height * 0.55);
+		const x = Math.max(
+			0,
+			left + Math.floor((this.life.width - left - width) / 2),
 		);
-		this.placePattern(
-			this.patterns.blinker,
-			oscillatorX - Math.floor(this.patterns.blinker.width / 2),
-			oscillatorY,
+		const y = Math.max(
+			0,
+			top + Math.floor((this.life.height - top - height) / 2),
 		);
-	}
-
-	private placePattern(pattern: Pattern, x: number, y: number) {
-		for (const [dx, dy] of pattern.liveCells) this.life.add(x + dx, y + dy);
+		for (const [dx, dy] of liveCells) this.life.add(x + dx, y + dy);
 	}
 
 	private render() {
+		const { cellSize } = this;
 		const width = this.life.width * cellSize;
 		const height = this.life.height * cellSize;
 		this.ctx.clearRect(0, 0, width, height);
@@ -158,8 +147,22 @@ export class Canvas {
 			0,
 			0,
 		);
-		const columns = Math.ceil(width / cellSize);
-		const rows = Math.ceil(height / cellSize);
+		const patternWidth = this.desktop.matches ? width * 0.5 : width;
+		const patternHeight = this.desktop.matches ? height : height * 0.45;
+		this.cellSize = Math.max(
+			4,
+			Math.min(
+				maxCellSize,
+				Math.floor(
+					Math.min(
+						patternWidth / (this.pattern.width + 2),
+						patternHeight / (this.pattern.height + 2),
+					),
+				),
+			),
+		);
+		const columns = Math.ceil(width / this.cellSize);
+		const rows = Math.ceil(height / this.cellSize);
 		if (this.life.width !== columns || this.life.height !== rows) {
 			const previous = this.life;
 			this.life = new Life(columns, rows);
@@ -202,8 +205,8 @@ export class Canvas {
 	private mouseCell(event: PointerEvent) {
 		if (!this.desktop.matches || event.pointerType !== "mouse") return;
 		const bounds = this.board.getBoundingClientRect();
-		const x = Math.floor((event.clientX - bounds.left) / cellSize);
-		const y = Math.floor((event.clientY - bounds.top) / cellSize);
+		const x = Math.floor((event.clientX - bounds.left) / this.cellSize);
+		const y = Math.floor((event.clientY - bounds.top) / this.cellSize);
 		if (x >= 0 && x < this.life.width && y >= 0 && y < this.life.height)
 			return { x, y };
 	}
