@@ -1,0 +1,51 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	width="32"
+	height="32"
+	viewBox="0 0 32 44"
+	aria-hidden="true"
+	focusable="false"
+	class="life-ship"
+	fill="currentColor"
+>
+	<rect width="32" height="44" fill="transparent" />
+	<g class="life-ship-current">
+		<rect x="12" y="0" width="8" height="8" />
+		<rect x="24" y="12" width="8" height="8" />
+		<rect x="0" y="24" width="8" height="8" />
+		<rect x="12" y="24" width="8" height="8" />
+		<rect x="24" y="24" width="8" height="8" />
+	</g>
+	<g class="life-ship-next">
+		<rect x="0" y="12" width="8" height="8" />
+		<rect x="24" y="12" width="8" height="8" />
+		<rect x="12" y="24" width="8" height="8" />
+		<rect x="24" y="24" width="8" height="8" />
+		<rect x="12" y="36" width="8" height="8" />
+	</g>
+</svg>
+
+<style>
+.life-ship {
+	flex-shrink: 0;
+	color: var(--color-life-cell);
+}
+
+.life-ship-next {
+	display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (
+		prefers-reduced-motion: no-preference
+	) {
+	.life-ship:hover .life-ship-current,
+	:global(.group:hover) > .life-ship .life-ship-current {
+		display: none;
+	}
+
+	.life-ship:hover .life-ship-next,
+	:global(.group:hover) > .life-ship .life-ship-next {
+		display: inline;
+	}
+}
+</style>

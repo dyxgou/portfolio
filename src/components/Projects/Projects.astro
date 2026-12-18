@@ -1,40 +1,45 @@
 ---
 import Section from "@/layouts/Section.astro";
-
 import Card from "./Card.astro";
+import Ship from "@/assets/Ship.astro";
 ---
 
 <Section class="reveal">
-  <main
-    id="projects"
-    class="w-full flex flex-col gap-15 px-5 md:px-10 lg:px-20 py-15"
-  >
-    <header class="w-full flex justify-between text-4xl sm:text-5xl appear">
-      <h2 class="fraunces tracking-tighter">Project Articles</h2>
-    </header>
+	<main
+		id="projects"
+		class="w-full flex flex-col gap-15 px-5 md:px-10 lg:px-20 py-15"
+	>
+		<header class="appear">
+			<h2
+				class="fraunces flex items-center gap-3 text-[2rem] font-light tracking-tight text-life-ink sm:text-[2.5rem]"
+			>
+				Project Articles
+				<Ship />
+			</h2>
+		</header>
 
-    <section class="inter grid grid-cols-1 xl:grid-cols-2 gap-10">
-      <Card
-        src="/images/redis.webp"
-        href="/projects/redis"
-        alt="redis"
-        size={800}
-        text="A fully functional and powerfull Redis Clone"
-      />
-      <Card
-        src="/images/monkey.avif"
-        href="/projects/language"
-        alt="programming language"
-        size={800}
-        text="Introducing The Monkey Programming made from the ground up"
-      />
-      <Card
-        src="/images/learning.webp"
-        href="/projects/learning"
-        alt="My Learning"
-        size={800}
-        text="A platform for managing school's grades"
-      />
-    </section>
-  </main>
+		<section class="inter grid grid-cols-1 xl:grid-cols-2 gap-10">
+			<Card
+				src="/images/redis.webp"
+				href="/projects/redis"
+				alt="redis"
+				size={800}
+				text="A fully functional and powerfull Redis Clone"
+			/>
+			<Card
+				src="/images/monkey.avif"
+				href="/projects/language"
+				alt="programming language"
+				size={800}
+				text="Introducing The Monkey Programming made from the ground up"
+			/>
+			<Card
+				src="/images/learning.webp"
+				href="/projects/learning"
+				alt="My Learning"
+				size={800}
+				text="A platform for managing school's grades"
+			/>
+		</section>
+	</main>
 </Section>
