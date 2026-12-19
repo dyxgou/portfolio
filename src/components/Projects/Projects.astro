@@ -9,7 +9,7 @@ import Ship from "@/assets/Ship.astro";
 		id="projects"
 		class="w-full flex flex-col gap-15 px-5 md:px-10 lg:px-20 py-15"
 	>
-		<header class="appear">
+		<header class="appear mx-auto w-full max-w-7xl">
 			<h2
 				class="fraunces flex items-center gap-3 text-[2rem] font-light tracking-tight text-life-ink sm:text-[2.5rem]"
 			>
@@ -18,27 +18,34 @@ import Ship from "@/assets/Ship.astro";
 			</h2>
 		</header>
 
-		<section class="inter grid grid-cols-1 xl:grid-cols-2 gap-10">
+		<section
+			class="inter mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 hero:grid-cols-2"
+		>
 			<Card
+				featured
+				center
 				src="/images/redis.webp"
 				href="/projects/redis"
 				alt="redis"
 				size={800}
-				text="A fully functional and powerfull Redis Clone"
+				title="Building a Redis Clone in Go"
+				summary="I built an in-memory database from scratch. Follow a command from the TCP connection through RESP decoding and execution."
 			/>
 			<Card
 				src="/images/monkey.avif"
 				href="/projects/language"
 				alt="programming language"
 				size={800}
-				text="Introducing The Monkey Programming made from the ground up"
+				title="Building the Monkey Programming Language"
+				summary="An introduction to Monkey, a programming language built from the ground up."
 			/>
 			<Card
 				src="/images/learning.webp"
 				href="/projects/learning"
 				alt="My Learning"
 				size={800}
-				text="A platform for managing school's grades"
+				title="My Learning"
+				summary="I built a platform that helps local schools manage grades and generate report cards instantly. It cut grade entry from a day per subject to about an hour for all subjects."
 			/>
 		</section>
 	</main>

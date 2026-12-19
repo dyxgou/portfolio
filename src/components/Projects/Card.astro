@@ -1,41 +1,153 @@
 ---
 import type { ComponentProps } from "astro/types";
+import Arrow from "@/assets/Arrow.astro";
 import Picture from "../Picture.astro";
 
 interface Props extends ComponentProps<typeof Picture> {
-  text?: string;
+  title: string;
+  summary: string;
   center?: boolean;
-  class?: string;
+  featured?: boolean;
   href: string;
 }
 
 const {
-  text,
+  title,
+  summary,
   href,
   center = false,
-  class: classList,
+  featured = false,
+  class: className = "",
+  loading = "lazy",
   ...picture
 } = Astro.props;
 ---
 
-<article class:list={["appear", [classList]]}>
-  <a
-    href={href}
-    class="cursor-pointer flex flex-col relative transition-transform duration-700 hover:scale-95 hover:rotate-x-10 hover:duration-300 border-white border-4 rounded-2xl shadow-xs shadow-gray-900/60"
-  >
-    <Picture
-      {...picture}
-      loading="lazy"
-      class:list={[
-        "w-full aspect-square object-cover sm:aspect-video border-none",
-        { "object-center": center },
-        { "object-top-left": !center },
-      ]}
-    />
-    <div
-      class="w-full h-full absolute bottom-0 left-0 rounded-2xl bg-linear-to-t from-black/90 from-5% to-transparent flex text-white text-xl md:text-2xl px-7 py-7"
-    >
-      {text && <p class="w-full self-end">{text}</p>}
+<article
+  class={`project-card appear ${className}`}
+  data-featured={featured}
+>
+  <a href={href} aria-label={`Read article: ${title}`} class="card-link">
+    <div class="card-preview" data-center={center ? "" : undefined}>
+      <Picture
+        {...picture}
+        loading={loading}
+        class="block aspect-video w-full rounded-lg border-none shadow-none"
+      />
+    </div>
+    <div class="card-copy">
+      {
+      featured && <span class="text-life-secondary text-xs font-semibold
+        tracking-wide">Featured Article</span>
+      }
+      <h3 class="card-title fraunces">{title}</h3>
+      <p class="max-w-prose text-pretty leading-relaxed text-life-secondary">{summary}</p>
+      <span class="card-action group">
+        Read article
+        <Arrow
+          class="size-4 mr-4 transition-transform duration-300 -rotate-45 group-hover:rotate-0"
+        />
+      </span>
     </div>
   </a>
 </article>
+
+<style>
+  @reference "@/styles/global.css";
+
+  .project-card {
+    @apply min-w-0;
+  }
+
+  .card-link {
+    @apply grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-xl border border-life-grid bg-life-paper text-life-ink;
+  }
+
+  .card-preview {
+    @apply grid min-w-0 items-center bg-life-grid/40 p-4;
+  }
+
+  .card-preview:not([data-center]) :global(img) {
+    @apply object-top-left;
+  }
+
+  .card-copy {
+    @apply flex min-w-0 flex-col items-start gap-2 p-6;
+  }
+
+  .card-title {
+    @apply text-2xl tracking-tight text-balance font-light sm:text-3xl;
+  }
+
+  .card-action {
+    @apply mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold underline decoration-transparent underline-offset-4;
+  }
+
+  .project-card[data-featured="true"] {
+    @apply hero:col-span-full;
+  }
+
+  [data-featured="true"] .card-link {
+    @apply hero:grid-cols-[2fr_3fr] hero:grid-rows-1;
+  }
+
+  [data-featured="true"] .card-copy {
+    @apply hero:self-center hero:p-8;
+  }
+
+  [data-featured="true"] .card-title {
+    @apply text-3xl sm:text-[2.5rem];
+  }
+
+  .card-link:focus-visible {
+    @apply outline-2 outline-offset-3 outline-life-ink;
+  }
+
+  .card-link:focus-visible .card-action {
+    @apply decoration-current;
+    transition: none;
+  }
+
+  .card-link:active {
+    @apply border-life-cell bg-life-grid/50;
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-link:hover {
+      @apply border-life-cell;
+    }
+
+    .card-link:hover .card-action {
+      @apply decoration-current;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card-link {
+      transition: border-color 160ms ease, background-color 120ms ease;
+    }
+
+    .card-action {
+      transition: text-decoration-color 160ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .card-arrow {
+        transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .card-link:hover .card-arrow {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card.appear {
+      animation: none;
+      opacity: 1;
+      translate: none;
+    }
+  }
+</style>
