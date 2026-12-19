@@ -1,6 +1,7 @@
 ---
 import Section from "@/layouts/Section.astro";
 import Card from "./Card.astro";
+import MonkeyPreview from "@/assets/MonkeyPreview.astro";
 import Ship from "@/assets/Ship.astro";
 ---
 
@@ -32,13 +33,12 @@ import Ship from "@/assets/Ship.astro";
 				summary="I built an in-memory database from scratch. Follow a command from the TCP connection through RESP decoding and execution."
 			/>
 			<Card
-				src="/images/monkey.avif"
 				href="/projects/language"
-				alt="programming language"
-				size={800}
 				title="Building the Monkey Programming Language"
 				summary="An introduction to Monkey, a programming language built from the ground up."
-			/>
+			>
+				<MonkeyPreview slot="preview" />
+			</Card>
 			<Card
 				src="/images/learning.webp"
 				href="/projects/learning"

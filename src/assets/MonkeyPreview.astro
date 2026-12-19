@@ -1,0 +1,122 @@
+---
+const source = `let fibonacci = fn(x) {
+  if (x < 2) {
+    return x;
+  }
+  fibonacci(x - 1) +
+    fibonacci(x - 2);
+};
+
+print(fibonacci(10));`;
+---
+
+<svg
+	class="monkey-preview block aspect-video w-full rounded-lg bg-life-paper text-life-ink"
+	viewBox="0 0 640 360"
+	role="img"
+	aria-label="Monkey evaluates fibonacci(10) by adding fibonacci(9) and fibonacci(8). The result is 34 plus 21, or 55."
+	fill="currentColor"
+>
+	<g class="code" transform="translate(20 22)" font-size="20">
+		<rect
+			width="346"
+			height="316"
+			rx="12"
+			class="fill-life-paper stroke-life-grid"
+		/>
+		<path
+			d="M0 50V12Q0 0 12 0H334Q346 0 346 12V50Z"
+			class="fill-life-grid/50"
+		/>
+		<path d="M0 50H346" class="stroke-life-grid" />
+		<path
+			d="M18 14h11l6 6v16H18Z M29 14v6h6"
+			fill="none"
+			class="stroke-hero-action"
+			stroke-width="2"
+			stroke-linejoin="round"
+		/>
+		<text x="48" y="32">main.monkey</text>
+		{source.split("\n").map((line, index) => (
+			<g transform={`translate(0 ${82 + index * 26})`}>
+				<text x="26" text-anchor="end" class="fill-life-cell" font-size="17">
+					{index + 1}
+				</text>
+				<text x="46" style="white-space: pre">
+					{line}
+				</text>
+			</g>
+		))}
+	</g>
+
+	<g
+		class="code"
+		transform="translate(36 0)"
+		text-anchor="middle"
+		font-size="24"
+	>
+		<text x="464" y="65">fibonacci(10)</text>
+		<path
+			class="branches"
+			d="M446 83 392 119 M482 83 536 119 M464 217v32 m-8-8 8 8 8-8"
+			fill="none"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			vector-effect="non-scaling-stroke"
+		/>
+		<text x="392" y="150">fib(9)</text>
+		<text x="536" y="150">fib(8)</text>
+		<g class="fraunces" font-size="38">
+			<text x="392" y="196">34</text>
+			<text x="464" y="196">+</text>
+			<text x="536" y="196">21</text>
+			<text class="result" x="464" y="312" font-size="62">55</text>
+		</g>
+	</g>
+</svg>
+
+<style>
+.monkey-preview {
+	background-image:
+		linear-gradient(var(--color-life-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--color-life-grid) 1px, transparent 1px);
+	background-size: 1rem 1rem;
+	background-position: center;
+}
+
+.branches {
+	stroke: var(--color-life-cell);
+}
+
+.result {
+	fill: var(--color-hero-action);
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	:global(a:hover) .branches {
+		stroke: var(--color-life-ink);
+	}
+
+	:global(a:hover) .result {
+		fill: var(--color-hero-action-hover);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.branches {
+			transition: stroke 200ms ease;
+		}
+
+		.result {
+			transition:
+				fill 200ms ease,
+				transform 200ms ease-out;
+		}
+
+		:global(a:hover) .result {
+			transform: scale(1.06);
+		}
+	}
+}
+</style>

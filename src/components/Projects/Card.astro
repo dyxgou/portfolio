@@ -3,13 +3,14 @@ import type { ComponentProps } from "astro/types";
 import Arrow from "@/assets/Arrow.astro";
 import Picture from "../Picture.astro";
 
-interface Props extends ComponentProps<typeof Picture> {
+type Props = {
   title: string;
   summary: string;
   center?: boolean;
   featured?: boolean;
   href: string;
-}
+  class?: string;
+} & (ComponentProps<typeof Picture> | { src?: never });
 
 const {
   title,
@@ -18,7 +19,6 @@ const {
   center = false,
   featured = false,
   class: className = "",
-  loading = "lazy",
   ...picture
 } = Astro.props;
 ---
@@ -29,11 +29,14 @@ const {
 >
   <a href={href} aria-label={`Read article: ${title}`} class="card-link">
     <div class="card-preview" data-center={center ? "" : undefined}>
-      <Picture
-        {...picture}
-        loading={loading}
-        class="block aspect-video w-full rounded-lg border-none shadow-none"
-      />
+      <slot name="preview">
+        {picture.src && (
+          <Picture
+            {...picture}
+            class="block aspect-video w-full rounded-lg border-none shadow-none"
+          />
+        )}
+      </slot>
     </div>
     <div class="card-copy">
       {
