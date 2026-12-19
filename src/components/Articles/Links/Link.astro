@@ -3,8 +3,8 @@ import Arrow from "@/assets/Arrow.astro";
 import articleSections, { type Sections } from "./articleSections";
 
 interface Props {
-  section: Sections;
-  isPrevLink?: boolean;
+	section: Sections;
+	isPrevLink?: boolean;
 }
 
 const { isPrevLink, section } = Astro.props;
@@ -12,31 +12,31 @@ const { chapter, href, title, subtitle } = articleSections[section];
 ---
 
 <a
-  href={href}
-  class="relative group w-full md:max-w-1/2 flex items-center justify-between link-icon rounded-lg border border-gray-400 bg-white p-5 transition-colors duration-400 hover:border-orange-char"
-  data-is-prev-link={!!isPrevLink}
+	href={href}
+	class="relative group w-full md:max-w-1/2 flex items-center justify-between link-icon rounded-lg border border-gray-400 bg-white p-5 transition-colors duration-400 hover:border-orange-char"
+	data-is-prev-link={!!isPrevLink}
 >
-  <div>
-    <span class="text-xs code uppercase tracking-wider text-gray-500">
-      Chapter {chapter}
-    </span>
+	<div>
+		<span class="text-xs code uppercase tracking-wider text-gray-500">
+			Chapter {chapter}
+		</span>
 
-    <h3
-      class="text-sm sm:text-base mt-1 font-semibold text-slate-700 group-hover:text-orange-char transition-colors truncate"
-    >
-      {title}
-    </h3>
+		<h3
+			class="text-sm sm:text-base mt-1 font-semibold text-slate-700 group-hover:text-orange-char transition-colors truncate"
+		>
+			{title}
+		</h3>
 
-    <span class="text-sm sm:text-base mt-0.5 text-gray-500 truncate text-wrap">
-      {subtitle}
-    </span>
-  </div>
+		<span class="text-sm sm:text-base mt-0.5 text-gray-500 truncate text-wrap">
+			{subtitle}
+		</span>
+	</div>
 
-  <i
-    class="absolute -top-4 -right-4 lg:static flex items-center justify-center w-11 h-10 bg-gray-200 rounded-full group-hover:bg-orange-500 transition-colors"
-  >
-    <Arrow
-      class={`size-5 transition-transform duration-300 -rotate-45 group-hover:rotate-0 group-hover:text-white`}
-    />
-  </i>
+	<i
+		class="absolute -top-4 -right-4 lg:static flex items-center justify-center w-11 h-10 bg-gray-200 rounded-full group-hover:bg-orange-500 transition-colors"
+	>
+		<Arrow
+			class={`size-5 transition-transform duration-300 -rotate-45 group-hover:rotate-0 group-hover:text-white`}
+		/>
+	</i>
 </a>

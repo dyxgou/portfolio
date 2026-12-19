@@ -1,18 +1,18 @@
 ---
 interface Props {
-  skill: string;
-  class?: string;
+	skill: string;
+	class?: string;
 }
 
 const { skill, class: classList } = Astro.props;
 ---
 
 <article
-  class:list={[
-    "flex items-center rounded-lg w-fit flex-nowrap text-neutral-700 text-base py-2 px-4 border-neutral-400 border-dashed border",
-    [classList],
-  ]}
+	class:list={[
+		"flex items-center rounded-lg w-fit flex-nowrap text-neutral-700 text-base py-2 px-4 border-neutral-400 border-dashed border",
+		[classList],
+	]}
 >
-  <slot />
-  <span> {skill}</span>
+	<slot />
+	<span> {skill}</span>
 </article>

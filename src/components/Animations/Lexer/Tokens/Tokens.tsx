@@ -6,37 +6,37 @@ import ExtractedToken from "./ExtractedToken";
 import useExtractedTokens from "./useExtractedTokens";
 
 type TokensProps = {
-  tokens: Token[];
-  pos: number;
-  readPos: number;
+	tokens: Token[];
+	pos: number;
+	readPos: number;
 };
 
 const Tokens: FunctionalComponent<TokensProps> = ({ tokens, pos, readPos }) => {
-  const { extractedTokens, state } = useExtractedTokens(tokens, pos);
+	const { extractedTokens, state } = useExtractedTokens(tokens, pos);
 
-  return (
-    <footer className="px-6 py-2">
-      <Header />
-      <section className="min-h-20 mt-2 flex flex-wrap gap-2 items-start">
-        {tokens.length === 0 ? (
-          <span className="text-sm text-slate-400 italic">
-            No tokens extracted yet...
-          </span>
-        ) : (
-          extractedTokens.map((token, index) => (
-            <ExtractedToken token={token} index={index} />
-          ))
-        )}
-      </section>
+	return (
+		<footer className="px-6 py-2">
+			<Header />
+			<section className="min-h-20 mt-2 flex flex-wrap gap-2 items-start">
+				{tokens.length === 0 ? (
+					<span className="text-sm text-slate-400 italic">
+						No tokens extracted yet...
+					</span>
+				) : (
+					extractedTokens.map((token, index) => (
+						<ExtractedToken token={token} index={index} />
+					))
+				)}
+			</section>
 
-      <Status
-        isDone={tokens.length === extractedTokens.length}
-        readPos={readPos}
-        state={state}
-        pos={pos}
-      />
-    </footer>
-  );
+			<Status
+				isDone={tokens.length === extractedTokens.length}
+				readPos={readPos}
+				state={state}
+				pos={pos}
+			/>
+		</footer>
+	);
 };
 
 export default Tokens;

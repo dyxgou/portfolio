@@ -4,153 +4,146 @@ import Arrow from "@/assets/Arrow.astro";
 import Picture from "../Picture.astro";
 
 type Props = {
-  title: string;
-  summary: string;
-  center?: boolean;
-  featured?: boolean;
-  href: string;
-  class?: string;
+	title: string;
+	summary: string;
+	center?: boolean;
+	featured?: boolean;
+	href: string;
+	class?: string;
 } & (ComponentProps<typeof Picture> | { src?: never });
 
-const {
-  title,
-  summary,
-  href,
-  center = false,
-  featured = false,
-  class: className = "",
-  ...picture
-} = Astro.props;
+const { title, summary, href, featured = false, ...picture } = Astro.props;
 ---
 
-<article
-  class={`project-card appear ${className}`}
-  data-featured={featured}
->
-  <a href={href} aria-label={`Read article: ${title}`} class="card-link">
-    <div class="card-preview" data-center={center ? "" : undefined}>
-      <slot name="preview">
-        {picture.src && (
-          <Picture
-            {...picture}
-            class="block aspect-video w-full rounded-lg border-none shadow-none"
-          />
-        )}
-      </slot>
-    </div>
-    <div class="card-copy">
-      {
-      featured && <span class="text-life-secondary text-xs font-semibold
-        tracking-wide">Featured Article</span>
-      }
-      <h3 class="card-title fraunces">{title}</h3>
-      <p class="max-w-prose text-pretty leading-relaxed text-life-secondary">{summary}</p>
-      <span class="card-action group">
-        Read article
-        <Arrow
-          class="size-4 mr-4 transition-transform duration-300 -rotate-45 group-hover:rotate-0"
-        />
-      </span>
-    </div>
-  </a>
+<article class="project-card appear group" data-featured={featured}>
+	<a href={href} aria-label={`Read article: ${title}`} class="card-link">
+		<div class="card-preview">
+			<slot name="preview">
+				{picture.src && (
+					<Picture
+						{...picture}
+						class="block aspect-video w-full rounded-lg border-none shadow-none"
+					/>
+				)}
+			</slot>
+		</div>
+		<div class="card-copy">
+			{featured && (
+				<span
+					class="text-life-secondary text-xs font-semibold
+        tracking-wide"
+				>
+					Featured Article
+				</span>
+			)}
+			<h3 class="card-title fraunces">{title}</h3>
+			<p class="max-w-prose text-pretty leading-relaxed text-life-secondary">
+				{summary}
+			</p>
+			<span class="card-action group-hover:text-hero-action">
+				Read article
+				<Arrow
+					class="size-4 mr-4 transition-transform duration-300 -rotate-45 group-hover:rotate-0"
+				/>
+			</span>
+		</div>
+	</a>
 </article>
 
 <style>
-  @reference "@/styles/global.css";
+@reference "@/styles/global.css";
 
-  .project-card {
-    @apply min-w-0;
-  }
+.project-card {
+	@apply min-w-0;
+}
 
-  .card-link {
-    @apply grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-xl border border-life-grid bg-life-paper text-life-ink;
-  }
+.card-link {
+	@apply grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-xl border border-life-grid bg-life-paper text-life-ink;
+}
 
-  .card-preview {
-    @apply grid min-w-0 items-center bg-life-grid/40 p-4;
-  }
+.card-preview {
+	@apply grid items-center bg-life-grid/40 p-2 sm:p-4;
+}
 
-  .card-preview:not([data-center]) :global(img) {
-    @apply object-top-left;
-  }
+.card-copy {
+	@apply flex min-w-0 flex-col items-start gap-2 p-6;
+}
 
-  .card-copy {
-    @apply flex min-w-0 flex-col items-start gap-2 p-6;
-  }
+.card-title {
+	@apply text-2xl tracking-tight text-balance font-light sm:text-3xl;
+}
 
-  .card-title {
-    @apply text-2xl tracking-tight text-balance font-light sm:text-3xl;
-  }
+.card-action {
+	@apply mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold underline decoration-transparent underline-offset-4;
+}
 
-  .card-action {
-    @apply mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold underline decoration-transparent underline-offset-4;
-  }
+.project-card[data-featured="true"] {
+	@apply hero:col-span-full;
+}
 
-  .project-card[data-featured="true"] {
-    @apply hero:col-span-full;
-  }
+[data-featured="true"] .card-link {
+	@apply hero:grid-cols-[2fr_3fr] hero:grid-rows-1;
+}
 
-  [data-featured="true"] .card-link {
-    @apply hero:grid-cols-[2fr_3fr] hero:grid-rows-1;
-  }
+[data-featured="true"] .card-copy {
+	@apply hero:self-center hero:p-8;
+}
 
-  [data-featured="true"] .card-copy {
-    @apply hero:self-center hero:p-8;
-  }
+[data-featured="true"] .card-title {
+	@apply text-3xl sm:text-[2.5rem];
+}
 
-  [data-featured="true"] .card-title {
-    @apply text-3xl sm:text-[2.5rem];
-  }
+.card-link:focus-visible {
+	@apply outline-2 outline-offset-3 outline-life-ink;
+}
 
-  .card-link:focus-visible {
-    @apply outline-2 outline-offset-3 outline-life-ink;
-  }
+.card-link:focus-visible .card-action {
+	@apply decoration-current;
+	transition: none;
+}
 
-  .card-link:focus-visible .card-action {
-    @apply decoration-current;
-    transition: none;
-  }
+.card-link:active {
+	@apply border-life-cell bg-life-grid/50;
+	transition: none;
+}
 
-  .card-link:active {
-    @apply border-life-cell bg-life-grid/50;
-    transition: none;
-  }
+@media (hover: hover) and (pointer: fine) {
+	.card-link:hover {
+		@apply border-life-cell;
+	}
 
-  @media (hover: hover) and (pointer: fine) {
-    .card-link:hover {
-      @apply border-life-cell;
-    }
+	.card-link:hover .card-action {
+		@apply decoration-current;
+	}
+}
 
-    .card-link:hover .card-action {
-      @apply decoration-current;
-    }
-  }
+@media (prefers-reduced-motion: no-preference) {
+	.card-link {
+		transition:
+			border-color 160ms ease,
+			background-color 120ms ease;
+	}
 
-  @media (prefers-reduced-motion: no-preference) {
-    .card-link {
-      transition: border-color 160ms ease, background-color 120ms ease;
-    }
+	.card-action {
+		transition: text-decoration-color 160ms ease;
+	}
 
-    .card-action {
-      transition: text-decoration-color 160ms ease;
-    }
+	@media (hover: hover) and (pointer: fine) {
+		.card-arrow {
+			transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+		}
 
-    @media (hover: hover) and (pointer: fine) {
-      .card-arrow {
-        transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
-      }
+		.card-link:hover .card-arrow {
+			transform: translateX(3px);
+		}
+	}
+}
 
-      .card-link:hover .card-arrow {
-        transform: translateX(3px);
-      }
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .project-card.appear {
-      animation: none;
-      opacity: 1;
-      translate: none;
-    }
-  }
+@media (prefers-reduced-motion: reduce) {
+	.project-card.appear {
+		animation: none;
+		opacity: 1;
+		translate: none;
+	}
+}
 </style>

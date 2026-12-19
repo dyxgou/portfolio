@@ -8,11 +8,11 @@ The hero should feel like a mathematics paper in light mode. White paper, dark t
 
 ## Copy and hierarchy
 
-| Position | Copy | Visual priority |
-| --- | --- | --- |
-| Greeting | Hey, I’m Alejandro. | Second |
-| Headline | Forward Deployed Engineer | First |
-| Motto | I’m obsessed with how things work. | Third |
+| Position | Copy                               | Visual priority |
+| -------- | ---------------------------------- | --------------- |
+| Greeting | Hey, I’m Alejandro.                | Second          |
+| Headline | Forward Deployed Engineer          | First           |
+| Motto    | I’m obsessed with how things work. | Third           |
 
 Use Fraunces for the greeting and role. Use Inter for the motto, nav and controls. Keep the role as the single H1 and let it wrap naturally. Keep the copy left-aligned and vertically centered. The role stays broad enough to reflect Alejandro’s work across software engineering, including backend development. The motto carries the personal point of view.
 
@@ -34,13 +34,13 @@ Keep the five-cell glider beside the greeting and the short square-cell underlin
 
 Keep hero colors in the Tailwind `@theme` block in `src/styles/global.css`. The canvas reads the same semantic tokens.
 
-| Token | Value | Role |
-| --- | --- | --- |
-| `--color-life-paper` | `#FFFFFF` | Paper and nav surface |
-| `--color-life-ink` | `#111111` | Headline and primary button |
-| `--color-life-secondary` | `#525252` | Supporting text and nav |
-| `--color-life-grid` | `#EBEBEB` | Grid lines |
-| `--color-life-cell` | `#757575` | Live cells and cell motifs |
+| Token                    | Value     | Role                        |
+| ------------------------ | --------- | --------------------------- |
+| `--color-life-paper`     | `#FFFFFF` | Paper and nav surface       |
+| `--color-life-ink`       | `#111111` | Headline and primary button |
+| `--color-life-secondary` | `#525252` | Supporting text and nav     |
+| `--color-life-grid`      | `#EBEBEB` | Grid lines                  |
+| `--color-life-cell`      | `#757575` | Live cells and cell motifs  |
 
 - **Keep the hero monochrome.** Use a black **Contact me** button with white text and a 10px corner radius. Link it to the existing email address and place it below the motto. Save the cobalt accent for later design work.
 - **Keep the nav airy and shallow.** Put the Colombia label on the left and GitHub, LinkedIn and Resume on the right. Let the links wrap on narrow screens. Use 28px horizontal gaps at the base size and 36px from `sm`. Keep each link at least 44px high. Use horizontal padding on the nav surface at `sm` and above. The link targets supply the vertical space.
