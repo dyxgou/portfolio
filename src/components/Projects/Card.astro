@@ -15,9 +15,16 @@ type Props = {
 const { title, summary, href, featured = false, ...picture } = Astro.props;
 ---
 
-<article class="project-card appear group" data-featured={featured}>
-	<a href={href} aria-label={`Read article: ${title}`} class="card-link">
-		<div class="card-preview">
+<article
+	class="project-card animate-card-entrance group min-w-0"
+	data-featured={featured}
+>
+	<a
+		href={href}
+		aria-label={`Read article: ${title}`}
+		class="card-link grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-xl border border-life-grid bg-life-paper text-life-ink"
+	>
+		<div class="grid items-center bg-life-grid/40 p-2 sm:p-4">
 			<slot name="preview">
 				{picture.src && (
 					<Picture
@@ -27,20 +34,21 @@ const { title, summary, href, featured = false, ...picture } = Astro.props;
 				)}
 			</slot>
 		</div>
-		<div class="card-copy">
+		<div class="card-copy flex min-w-0 flex-col items-start gap-2 p-6">
 			{featured && (
-				<span
-					class="text-life-secondary text-xs font-semibold
-        tracking-wide"
-				>
+				<span class="text-xs font-semibold tracking-wide text-life-secondary">
 					Featured Article
 				</span>
 			)}
-			<h3 class="card-title fraunces">{title}</h3>
+			<h3 class="card-title fraunces text-balance font-light tracking-tight">
+				{title}
+			</h3>
 			<p class="max-w-prose text-pretty leading-relaxed text-life-secondary">
 				{summary}
 			</p>
-			<span class="card-action group-hover:text-hero-action">
+			<span
+				class="card-action mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold underline decoration-transparent underline-offset-4 group-hover:text-hero-action"
+			>
 				Read article
 				<Arrow
 					class="size-4 mr-4 transition-transform duration-300 -rotate-45 group-hover:rotate-0"
@@ -53,67 +61,45 @@ const { title, summary, href, featured = false, ...picture } = Astro.props;
 <style>
 @reference "@/styles/global.css";
 
-.project-card {
-	@apply min-w-0;
-}
-
-.card-link {
-	@apply grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-xl border border-life-grid bg-life-paper text-life-ink;
-}
-
-.card-preview {
-	@apply grid items-center bg-life-grid/40 p-2 sm:p-4;
-}
-
-.card-copy {
-	@apply flex min-w-0 flex-col items-start gap-2 p-6;
-}
-
 .card-title {
-	@apply text-2xl tracking-tight text-balance font-light sm:text-3xl;
-}
-
-.card-action {
-	@apply mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold underline decoration-transparent underline-offset-4;
+	@apply text-2xl sm:text-3xl;
 }
 
 .project-card[data-featured="true"] {
 	@apply hero:col-span-full;
-}
 
-[data-featured="true"] .card-link {
-	@apply hero:grid-cols-[2fr_3fr] hero:grid-rows-1;
-}
+	& .card-link {
+		@apply hero:grid-cols-[2fr_3fr] hero:grid-rows-1;
+	}
 
-[data-featured="true"] .card-copy {
-	@apply hero:self-center hero:p-8;
-}
+	& .card-copy {
+		@apply hero:self-center hero:p-8;
+	}
 
-[data-featured="true"] .card-title {
-	@apply text-3xl sm:text-[2.5rem];
+	& .card-title {
+		@apply text-3xl sm:text-[2.5rem];
+	}
 }
 
 .card-link:focus-visible {
 	@apply outline-2 outline-offset-3 outline-life-ink;
-}
 
-.card-link:focus-visible .card-action {
-	@apply decoration-current;
-	transition: none;
+	& .card-action {
+		@apply decoration-current transition-none;
+	}
 }
 
 .card-link:active {
-	@apply border-life-cell bg-life-grid/50;
-	transition: none;
+	@apply border-life-cell bg-life-grid/50 transition-none;
 }
 
 @media (hover: hover) and (pointer: fine) {
 	.card-link:hover {
 		@apply border-life-cell;
-	}
 
-	.card-link:hover .card-action {
-		@apply decoration-current;
+		& .card-action {
+			@apply decoration-current;
+		}
 	}
 }
 
@@ -128,22 +114,19 @@ const { title, summary, href, featured = false, ...picture } = Astro.props;
 		transition: text-decoration-color 160ms ease;
 	}
 
-	@media (hover: hover) and (pointer: fine) {
-		.card-arrow {
-			transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
-		}
-
-		.card-link:hover .card-arrow {
-			transform: translateX(3px);
+	@supports (animation-timeline: view()) {
+		.animate-card-entrance {
+			animation: project-card-enter auto linear both;
+			animation-timeline: view();
+			animation-range: entry 5% cover 20%;
 		}
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.project-card.appear {
-		animation: none;
-		opacity: 1;
-		translate: none;
+@keyframes project-card-enter {
+	from {
+		translate: 0 -2em;
+		opacity: 0.65;
 	}
 }
 </style>
