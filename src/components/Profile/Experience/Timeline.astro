@@ -1,0 +1,73 @@
+---
+import Experience from "./Experience.astro";
+---
+
+<section
+	aria-labelledby="experience-title"
+	class="mx-auto mb-15 w-full max-w-7xl border-b border-life-grid pb-15"
+>
+	<h2
+		id="experience-title"
+		class="fraunces text-4xl font-light tracking-tighter md:text-5xl"
+	>
+		Experience
+	</h2>
+
+	<ol class="inter mt-8 hero:mt-10">
+		<Experience
+			pattern="ship"
+			image="/framework.svg"
+			title="Forward Deployed Engineer at Framework"
+			time="2026 – Present"
+		>
+			<li>
+				I co-founded Framework and lead software development, working directly
+				with clients from our first conversation through deployment.
+			</li>
+			<li>
+				For a photography studio with <strong>over 20,000 high-resolution photos</strong>,
+				I designed a distributed pipeline that uses CUDA to convert images to
+				WebP across multiple machines.
+			</li>
+			<li>
+				Serving WebP <strong>reduced image file sizes by 75%</strong>. The site
+				fetches the original 4K photos from Amazon S3 only when needed.
+			</li>
+		</Experience>
+
+		<Experience
+			pattern="beehive"
+			title="Freelance Software Developer"
+			time="2025 – 2026"
+		>
+			<li>
+				I built My Learning, a school management platform, on my own and still
+				maintain it today.
+			</li>
+			<li>
+				The schools needed to use the computers they already had. I chose Go
+				and SQLite so each school could manage
+				<strong>30,000 to 100,000 student grades</strong> on that hardware.
+			</li>
+			<li>
+				Entering grades used to take staff a full day per subject. Now it
+				takes <strong>about an hour for all subjects combined</strong>.
+			</li>
+		</Experience>
+
+		<Experience
+			pattern="block"
+			title="Private Programming Tutor"
+			time="2020 – 2025"
+		>
+			<li>
+				I taught <strong>programming fundamentals</strong> in JavaScript, Go,
+				C and Rust.
+			</li>
+			<li>
+				In our web development lessons, we built applications with Fiber,
+				NestJS, Next.js, Astro and React.
+			</li>
+		</Experience>
+	</ol>
+</section>

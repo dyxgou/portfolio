@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import TimelineCanvas from "./TimelineCanvas.astro";
+import type { Marker } from "./canvas";
+
+interface Props {
+	image?: string;
+	title: string;
+	time: `${string} – ${string}`;
+	pattern: Marker;
+}
+
+const { image, title, time, pattern } = Astro.props;
+---
+
+<li class="timeline-entry flex flex-col hero:flex-row hero:gap-7">
+	<div class="timeline-marker flex flex-col items-center">
+		<TimelineCanvas pattern={pattern} />
+	</div>
+	<article class="min-w-0 flex-1 hero:pt-8">
+		<header
+			class="flex flex-col gap-2 hero:flex-row hero:items-baseline hero:justify-between hero:gap-6"
+		>
+			<div class="flex items-center gap-3">
+				{image && <Image src={image} alt="" width={30} height={30} />}
+				<h3
+					class="fraunces text-2xl font-light tracking-tight text-life-ink md:text-3xl"
+				>
+					{title}
+				</h3>
+			</div>
+			<p class="shrink-0 text-sm text-life-secondary tabular-nums md:text-base">
+				{time}
+			</p>
+		</header>
+		<ul
+			class="mt-4 max-w-prose list-disc space-y-2 pl-5 text-base leading-relaxed text-life-secondary marker:text-life-cell md:text-lg [&_strong]:text-life-ink"
+		>
+			<slot />
+		</ul>
+	</article>
+</li>
+
+<style>
+@reference "@/styles/global.css";
+
+.timeline-entry:not(:last-child) article {
+	@apply border-b border-life-grid pb-8 hero:border-0 hero:pb-12;
+}
+
+.timeline-entry:not(:last-child) .timeline-marker::after {
+	@apply hidden flex-1 border-l-2 border-dotted border-life-cell/40 hero:block;
+	content: "";
+}
+</style>

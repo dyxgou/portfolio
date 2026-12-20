@@ -1,0 +1,27 @@
+---
+import type { Marker } from "./canvas";
+
+interface Props {
+	pattern: Marker;
+}
+
+const { pattern } = Astro.props;
+---
+
+<canvas
+	aria-hidden="true"
+	data-life-marker={pattern}
+	width="160"
+	height="192"
+	class="h-16 w-20 shrink-0 object-cover text-life-cell hero:h-24"
+></canvas>
+
+<script>
+import { TimelineCanvas } from "./canvas";
+
+for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
+	"[data-life-marker]",
+)) {
+	TimelineCanvas.mount(canvas);
+}
+</script>
