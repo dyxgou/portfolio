@@ -1,0 +1,147 @@
+---
+import { Life } from "@/components/Life/life";
+import { parseRle } from "@/components/Life/parser";
+import beehive from "../Experience/Games/beehive.rle?raw";
+import block from "../Experience/Games/block.rle?raw";
+import beacon from "./Games/beacon.rle?raw";
+import blinker from "./Games/blinker.rle?raw";
+import boat from "./Games/boat.rle?raw";
+import clock from "./Games/clock.rle?raw";
+import toad from "./Games/toad.rle?raw";
+
+const cellSize = 4;
+const pixel = cellSize - 1;
+const minGenerationSeconds = 0.9;
+const maxGenerationSeconds = 1.5;
+
+function draw(life: Life) {
+	let path = "";
+	for (let y = 0; y < life.height; y++) {
+		for (let x = 0; x < life.width; x++) {
+			if (life.alive(x, y)) {
+				path += `M${x * cellSize} ${y * cellSize}h${pixel}v${pixel}h-${pixel}z`;
+			}
+		}
+	}
+	return path;
+}
+
+// These patterns are either still or repeat after two generations.
+function frames(source: string) {
+	const { width, height, liveCells } = parseRle(source);
+	const life = new Life(width, height);
+	for (const [x, y] of liveCells) life.add(x, y);
+	const first = draw(life);
+	life.step();
+	const next = draw(life);
+	return {
+		width: width * cellSize,
+		height: height * cellSize,
+		first,
+		second: next === first ? null : next,
+	};
+}
+
+const stills = [block, beehive, boat].map(frames);
+const blinkerFrames = frames(blinker);
+const beaconFrames = frames(beacon);
+
+// Percent positions leave the name and description clear at both sizes.
+const compact = [
+	[9, 10],
+	[35, 25, blinkerFrames],
+	[64, 27],
+	[88, 7],
+	[12, 49],
+	[20, 63, frames(clock)],
+	[80, 37, frames(toad)],
+	[90, 53, beaconFrames],
+	[13, 92],
+	[34, 73],
+	[62, 75, blinkerFrames],
+	[87, 90],
+] as const;
+const wide = [
+	[24, 6],
+	[52, 11],
+	[75, 16, beaconFrames],
+	[6, 31],
+	[20, 38, blinkerFrames],
+	[86, 20],
+	[95, 29],
+	[7, 71],
+	[49, 91, beaconFrames],
+	[80, 68],
+] as const;
+
+const random = (min: number, max: number) => min + Math.random() * (max - min);
+const stars = [...compact, ...wide].map(([x, y, oscillator], index) => {
+	const pattern =
+		oscillator ?? stills[Math.floor(Math.random() * stills.length)];
+	const period = 2 * random(minGenerationSeconds, maxGenerationSeconds);
+	const opacity = oscillator ? random(0.32, 0.42) : random(0.15, 0.3);
+	return {
+		...pattern,
+		wideOnly: index >= compact.length,
+		style: {
+			left: `${(x + random(-2, 2)).toFixed(1)}%`,
+			top: `${(y + random(-2, 2)).toFixed(1)}%`,
+			opacity: opacity.toFixed(2),
+			"--period": oscillator && `${period.toFixed(2)}s`,
+			"--delay": oscillator && `${random(-period, 0).toFixed(2)}s`,
+		},
+	};
+});
+---
+
+<div class="pointer-events-none absolute inset-0 -z-10 text-life-cell">
+	{stars.map(({ width, height, first, second, wideOnly, style }) => (
+		<svg
+			aria-hidden="true"
+			class="star absolute -translate-1/2 fill-current"
+			data-wide-only={wideOnly}
+			width={width}
+			height={height}
+			shape-rendering="crispEdges"
+			style={style}
+		>
+			<path d={first} />
+			{second && <path d={second} />}
+		</svg>
+	))}
+</div>
+
+<style>
+@container (width < 48rem) {
+	.star[data-wide-only="true"] {
+		display: none;
+	}
+}
+
+.star path:nth-child(2) {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.star path:not(:only-child) {
+		animation: twinkle var(--period) linear var(--delay) infinite
+			var(--orbit-play-state, paused);
+	}
+
+	.star path:nth-child(2) {
+		animation-delay: calc(var(--delay) - var(--period) / 2);
+	}
+}
+
+@keyframes twinkle {
+	0%,
+	46%,
+	100% {
+		opacity: 1;
+	}
+	50%,
+	96% {
+		opacity: 0;
+	}
+}
+</style>
