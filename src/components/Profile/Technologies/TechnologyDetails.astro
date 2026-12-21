@@ -1,0 +1,62 @@
+---
+import Arrow from "@/assets/Arrow.astro";
+import { technologies } from "./technologies";
+---
+
+<div class="grid gap-8" aria-live="polite" aria-atomic="true">
+	{technologies.map(({ name, href, description, project }) => (
+		<article data-details>
+			<h3 class="fraunces text-3xl font-light tracking-tight md:text-4xl">
+				{name}
+			</h3>
+			<p class="mx-auto mt-2 max-w-90 text-base leading-relaxed text-life-secondary">
+				{description}
+			</p>
+			<div class="mt-4 flex items-center justify-center gap-5 text-sm font-semibold">
+				{project && (
+					<a href={project.href}>
+						{project.title}
+						<Arrow class="size-4" />
+					</a>
+				)}
+				<a
+					href={href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`${name} website`}
+				>
+					Website
+					<Arrow class="size-4 -rotate-45" />
+				</a>
+			</div>
+		</article>
+	))}
+</div>
+
+<style>
+@reference "@/styles/global.css";
+
+/* Stack the descriptions so longer copy never shifts the controls. */
+[data-details][aria-hidden] {
+	grid-area: 1 / 1 / 2 / -1;
+	align-self: center;
+}
+
+[data-details][aria-hidden="true"] {
+	visibility: hidden;
+}
+
+@container (width < 48rem) {
+	/* Keep only the name inside the smaller orbit. */
+	[data-details][aria-hidden] h3 {
+		@apply pointer-events-none absolute left-1/2 max-w-64 text-balance text-2xl sm:text-3xl;
+		top: calc(var(--track-height) / 2);
+		width: 55cqw;
+		translate: -50% -50%;
+	}
+}
+
+a {
+	@apply inline-flex items-center gap-1 underline-offset-4 hover:underline;
+}
+</style>

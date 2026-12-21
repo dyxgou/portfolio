@@ -1,0 +1,250 @@
+---
+import Arrow from "@/assets/Arrow.astro";
+import TechnologyDetails from "./TechnologyDetails.astro";
+import { technologies } from "./technologies";
+---
+
+<section
+	data-stack
+	aria-labelledby="stack-title"
+	class="inter @container text-life-ink"
+>
+	<h2
+		id="stack-title"
+		class="fraunces mb-8 text-4xl font-light tracking-tighter md:text-5xl"
+	>
+		My stack
+	</h2>
+
+	<div class="stage">
+		<div class="track" data-track style={{ "--count": technologies.length }}>
+			{technologies.map(({ name, icon }, index) => (
+				<button
+					type="button"
+					class="technology"
+					style={{ "--index": index }}
+					aria-pressed={index === 0}
+				>
+					<img
+						src={`/icons/${icon}.svg`}
+						alt=""
+						draggable="false"
+						width="36"
+						height="36"
+						class="size-6 object-contain @min-[48rem]:size-9"
+					/>
+					<span class="sr-only">{name}</span>
+				</button>
+			))}
+		</div>
+		<div class="details text-center">
+			<TechnologyDetails />
+		</div>
+	</div>
+
+	<div class="controls">
+		<button type="button" data-previous aria-label="Previous technology">
+			<Arrow class="size-5 rotate-180" />
+		</button>
+		<button type="button" data-playback aria-label="Pause orbit">
+			<svg
+				aria-hidden="true"
+				viewBox="0 0 16 16"
+				class="size-4"
+				fill="currentColor"
+			>
+				<path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"></path>
+				<path class="play" d="M3 1l11 7-11 7z"></path>
+			</svg>
+		</button>
+		<button type="button" data-next aria-label="Next technology">
+			<Arrow class="size-5" />
+		</button>
+		<p class="ml-3 text-sm text-life-secondary">Drag to rotate</p>
+	</div>
+</section>
+
+<script>
+import { Orbit } from "./orbit";
+
+for (const stack of document.querySelectorAll<HTMLElement>("[data-stack]")) {
+	new Orbit(stack);
+}
+</script>
+
+<style>
+@reference "@/styles/global.css";
+
+@property --stack-phase {
+	syntax: "<angle>";
+	inherits: true;
+	initial-value: 0deg;
+}
+
+@property --stack-offset {
+	syntax: "<angle>";
+	inherits: true;
+	initial-value: 0deg;
+}
+
+@keyframes revolve {
+	to {
+		--stack-phase: 1turn;
+	}
+}
+
+button {
+	@apply cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4;
+}
+
+.track,
+.controls,
+[data-paused] .pause,
+[data-stack]:not([data-paused]) .play {
+	display: none;
+}
+
+[data-interactive] .stage {
+	--radius-x: min(58vw, 28rem);
+	--radius-y: min(40cqw, 10rem);
+	--tilt: -10deg;
+	--track-height: calc(2 * var(--radius-y) + 5rem);
+	position: relative;
+}
+
+[data-interactive] .track {
+	--direction: 1;
+	@apply relative isolate block cursor-grab select-none;
+	height: var(--track-height);
+	touch-action: pan-y pinch-zoom;
+}
+
+.track::before,
+.track::after {
+	content: "";
+	position: absolute;
+	inset: 50% auto auto 50%;
+	width: calc(2 * var(--radius-x));
+	height: calc(2 * var(--radius-y));
+	translate: -50% -50%;
+	rotate: var(--tilt);
+	border-radius: 50%;
+	border: 1px solid var(--color-life-grid);
+	pointer-events: none;
+	z-index: -1;
+}
+
+.track::after {
+	scale: 1.04 1.1;
+	border-style: dotted;
+	border-color: color-mix(in srgb, var(--color-life-cell) 40%, transparent);
+}
+
+.technology {
+	--start: calc(90deg + 1turn * var(--index) / var(--count));
+	--angle: calc(
+		var(--start) +
+		var(--direction) *
+		var(--stack-phase) +
+		var(--stack-offset)
+	);
+	--depth: calc((sin(var(--angle)) + 1) / 2);
+	--x: calc(var(--radius-x) * cos(var(--angle)));
+	--y: calc(var(--radius-y) * sin(var(--angle)));
+	@apply absolute top-1/2 left-1/2 grid size-11 place-items-center rounded-full border border-life-grid bg-life-paper shadow-sm;
+	translate: -50% -50%;
+	transform: rotate(var(--tilt)) translate(var(--x), var(--y))
+		rotate(calc(-1 * var(--tilt))) scale(var(--icon-scale, 1));
+	opacity: calc(0.65 + 0.35 * var(--depth));
+}
+
+.technology[aria-pressed="true"] {
+	@apply border-life-ink opacity-100;
+}
+
+[data-interactive] .details {
+	@apply mx-auto mt-3 max-w-90;
+}
+
+[data-interactive] .controls {
+	@apply mt-6 flex items-center justify-center gap-1;
+}
+
+.controls button {
+	@apply grid size-11 place-items-center rounded-full border border-life-grid hover:bg-life-grid/50;
+}
+
+[data-dragging] .track {
+	cursor: grabbing;
+}
+
+[data-dragging] .technology {
+	pointer-events: none;
+}
+
+@container (width < 48rem) {
+	.track {
+		@apply -mx-5 overflow-x-clip md:-mx-10;
+	}
+
+	/* Keep every icon in view when tabbing through the orbit. */
+	.track:has(:focus-visible) {
+		--radius-x: min(50cqw - 1.5rem, 20rem);
+	}
+}
+
+@container (min-width: 48rem) {
+	[data-interactive] .stage {
+		--radius-x: min(43cqw, 26rem);
+		--radius-y: min(21cqw, 11.75rem);
+		--track-height: calc(2 * var(--radius-y) + 8rem);
+		@apply grid place-items-center;
+	}
+
+	[data-interactive] .track,
+	[data-interactive] .details {
+		grid-area: 1 / 1;
+		width: 100%;
+	}
+
+	[data-interactive] .details {
+		@apply relative mt-0;
+	}
+
+	.technology {
+		@apply size-14;
+		--icon-scale: calc(0.8 + 0.2 * var(--depth));
+	}
+
+	[data-interactive] .controls {
+		margin-top: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.track {
+		animation: revolve 60s linear infinite paused;
+	}
+
+	.animate-orbit-step {
+		transition: --stack-offset 420ms cubic-bezier(0.22, 0.8, 0.25, 1);
+	}
+
+	[data-visible]:not([data-paused], [data-dragging])
+		.track:not(:has(:focus-visible)) {
+		animation-play-state: running;
+	}
+
+	@media (hover: hover) {
+		[data-visible] .track:has(.technology:hover) {
+			animation-play-state: paused;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.controls [data-playback] {
+		display: none;
+	}
+}
+</style>
