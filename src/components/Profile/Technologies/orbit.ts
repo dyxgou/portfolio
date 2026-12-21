@@ -36,8 +36,6 @@ export class Orbit {
 		this.buttons.forEach((button, index) => {
 			this.bindButton(button, index);
 		});
-		this.select(this.selected);
-		root.toggleAttribute("data-interactive", true);
 		this.bindControls();
 	}
 
@@ -80,12 +78,13 @@ export class Orbit {
 	}
 
 	private select(index: number) {
+		if (this.selected === index) return;
+
 		this.buttons[this.selected].ariaPressed = "false";
+		this.details[this.selected].ariaHidden = "true";
 		this.selected = index;
 		this.buttons[index].ariaPressed = "true";
-		this.details.forEach((detail, i) => {
-			detail.ariaHidden = String(index !== i);
-		});
+		this.details[index].ariaHidden = "false";
 	}
 
 	private step(delta: number, from = this.selected) {

@@ -39,8 +39,10 @@ import { technologies } from "./technologies";
 				</button>
 			))}
 		</div>
-		<div class="details text-center">
-			<TechnologyDetails />
+		<div class="details grid text-center" aria-live="polite" aria-atomic="true">
+			{technologies.map((technology, index) => (
+				<TechnologyDetails technology={technology} selected={index === 0} />
+			))}
 		</div>
 	</div>
 
@@ -99,14 +101,12 @@ button {
 	@apply cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4;
 }
 
-.track,
-.controls,
 [data-paused] .pause,
 [data-stack]:not([data-paused]) .play {
 	display: none;
 }
 
-[data-interactive] .stage {
+.stage {
 	--radius-x: min(58vw, 28rem);
 	--radius-y: min(40cqw, 10rem);
 	--tilt: -10deg;
@@ -114,7 +114,7 @@ button {
 	position: relative;
 }
 
-[data-interactive] .track {
+.track {
 	--direction: 1;
 	@apply relative isolate block cursor-grab select-none;
 	height: var(--track-height);
@@ -164,11 +164,11 @@ button {
 	@apply border-life-ink opacity-100;
 }
 
-[data-interactive] .details {
+.details {
 	@apply mx-auto mt-3 max-w-90;
 }
 
-[data-interactive] .controls {
+.controls {
 	@apply mt-6 flex items-center justify-center gap-1;
 }
 
@@ -196,20 +196,20 @@ button {
 }
 
 @container (min-width: 48rem) {
-	[data-interactive] .stage {
+	.stage {
 		--radius-x: min(43cqw, 26rem);
 		--radius-y: min(21cqw, 11.75rem);
 		--track-height: calc(2 * var(--radius-y) + 8rem);
 		@apply grid place-items-center;
 	}
 
-	[data-interactive] .track,
-	[data-interactive] .details {
+	.track,
+	.details {
 		grid-area: 1 / 1;
 		width: 100%;
 	}
 
-	[data-interactive] .details {
+	.details {
 		@apply relative mt-0;
 	}
 
@@ -218,7 +218,7 @@ button {
 		--icon-scale: calc(0.8 + 0.2 * var(--depth));
 	}
 
-	[data-interactive] .controls {
+	.controls {
 		margin-top: 0;
 	}
 }
