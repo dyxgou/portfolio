@@ -1,6 +1,5 @@
-@theme {
-	--shadow-icon: 3px 3px 3px #d3d3d3, -3px -3px 3px #ebebeb;
-}
+@import "./animation-controls.css";
+@reference "./global.css";
 
 .infrastructure-state-buttons {
 	& > button[data-is-with-redis="true"] {
@@ -9,6 +8,7 @@
 }
 
 .infra-icon {
+	box-shadow: 3px 3px 3px #d3d3d3, -3px -3px 3px #ebebeb;
 	transition-behavior: allow-discrete;
 	transition-property: opacity, visibility, width, transform;
 	transition-duration: 200ms;

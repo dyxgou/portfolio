@@ -1,0 +1,3 @@
+.lexer-buttons > button {
+	@apply p-1 transition-colors cursor-pointer text-slate-600 rounded-lg hover:bg-slate-200;
+}

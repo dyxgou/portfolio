@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
-@import "./lexer.css";
-@import "./infrastructure.css";
 
 :root {
   --reveal-time: 100ms;
@@ -22,8 +19,7 @@
   --color-action: #ff5833;
   --color-technology: #313336;
   --color-grey: #ededed;
-  --animate-ping-fire: ping-fire 600ms cubic-bezier(1, 0.58, 0.9, 0.47) infinite
-    alternate;
+  --color-orange-char: oklch(0.55 0.15 35);
   --animate-y-bounce: y-bounce 1s infinite;
 }
 
@@ -60,22 +56,6 @@ html {
   line-height: 1.2;
 }
 
-.image-pixelated {
-  image-rendering: pixelated;
-}
-
-.rounded-picture {
-  border-radius: 12px 12px 12px 12px / 8px 8px 8px 8px;
-}
-
-.nav-items > li {
-  @apply transition-colors duration-300 py-1 px-2 cursor-pointer;
-}
-
-.nav-items > li:hover {
-  @apply text-[#313336] bg-[#ededed] rounded-md;
-}
-
 .appear {
   opacity: 0;
   translate: 0 -20px;
@@ -85,20 +65,6 @@ html {
   animation-delay: var(--reveal-time);
 }
 
-@keyframes ping-fire {
-  0% {
-    color: var(--color-orange-500);
-    rotate: -5deg;
-  }
-
-  75%,
-  100% {
-    scale: 1.1;
-    color: var(--color-orange-300);
-    rotate: 5deg;
-  }
-}
-
 @keyframes appear {
   100% {
     translate: 0 0;
@@ -106,115 +72,8 @@ html {
   }
 }
 
-@keyframes meteor {
-  0% {
-    transform: rotate(var(--angle)) translateX(0);
-    opacity: 1;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(var(--angle)) translateX(-700px);
-    opacity: 0;
-  }
-}
-
-.animate-card {
-  animation: animate-card linear;
-  animation-timeline: view();
-  animation-range: entry 50% contain;
-}
-
-.slide-in-cards {
-  view-timeline-name: --cards-timeline;
-
-  & > article[data-slide-direction] {
-    animation: slide-in-card linear forwards;
-    rotate: 10deg;
-    animation-timeline: --cards-timeline;
-    animation-range: entry 0% cover 30%;
-  }
-}
-
-@media (prefers-reduced-transparency: no-preference) {
-  @keyframes slide-in-card {
-    from {
-      transform: translateY(-300%);
-    }
-    to {
-      transform: translateX(0);
-      rotate: -5deg;
-    }
-  }
-}
-
-.prose-settings {
-  @apply md:prose-lg lg:prose-xl prose-strong:text-slate-900 prose-code:before:content-[''] prose-code:after:content-[''] md:prose-code:prose-lg prose-pre:rounded-t-none prose-pre:mt-0 prose-a:text-sky-600 prose-h3:font-light;
-}
-
-.prose-settings-md {
-  @apply prose prose-strong:text-slate-900 prose-code:before:content-[''] prose-code:after:content-[''] md:prose-code:prose prose-pre:rounded-t-none prose-pre:mt-0 prose-a:text-sky-600 prose-h3:font-light;
-}
-
 .content-visibility {
   content-visibility: visible;
-}
-
-.command-table > tr > td {
-  vertical-align: middle;
-}
-
-.copy-email {
-  position: relative;
-  anchor-name: --email-tooltip;
-}
-
-.copy-email[data-had-copied="true"] {
-  & > #email-copy-icon {
-    @apply transition-opacity opacity-0;
-  }
-
-  & > #email-check-icon {
-    @apply text-3xl absolute inset-0 translate-y-0 opacity-100;
-  }
-}
-
-.copy-email::after {
-  content: "Copy Email into Clipboard";
-  @apply absolute text-gray-600 text-sm bg-linear-to-t from-orange-200/50 from-5% to-white to-5% px-1.5 p-2 rounded-sm whitespace-nowrap;
-
-  position-anchor: --email-tooltip;
-
-  top: anchor(bottom);
-  left: anchor(center);
-
-  translate: -50% -80px;
-  box-shadow:
-    0 4px 10px rgba(0, 0, 0, 0.08),
-    0 2px 4px rgba(0, 0, 0, 0.04);
-
-  opacity: 0;
-  transition:
-    opacity 200ms ease,
-    translate 200ms ease;
-  pointer-events: none;
-}
-
-.copy-email:hover::after {
-  @apply opacity-100;
-}
-
-.link-icon[data-is-prev-link="true"] {
-  @apply text-right flex-row-reverse;
-
-  & > i {
-    @apply -left-4;
-
-    & > svg {
-      @apply -rotate-135 group-hover:-rotate-180;
-    }
-  }
 }
 
 @keyframes y-bounce {

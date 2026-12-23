@@ -12,7 +12,7 @@ const Icon: FunctionalComponent<IconProps> = ({
 	return (
 		<i
 			data-icon-is-on-screen={isOnScreen}
-			className="z-10 bg-white shadow-icon p-3 rounded-lg infra-icon"
+			className="z-10 bg-white p-3 rounded-lg infra-icon"
 		>
 			{children}
 		</i>

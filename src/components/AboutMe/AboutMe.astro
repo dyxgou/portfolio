@@ -8,13 +8,13 @@ import { Image } from "astro:assets";
 	class="w-full h-fit flex flex-col 2xl:flex-row content-center flex-nowrap justify-between gap-15 px-5 sm:px-10 md:px-20 py-20"
 >
 	<div
-		class="w-full flex-none text-lg xl:text-xl text-neutral-600 prose prose-h2:text-5xl prose-h2:mb-0 prose-h3:text-5xl shrink-0 prose-h3:mb-13 prose-a:text-sky-600"
+		class="about-copy w-full max-w-prose flex-none text-lg xl:text-xl text-neutral-600"
 	>
-		<h2 class="animate-entrance fraunces font-light tracking-tighter">
+		<h2 class="animate-entrance fraunces text-5xl font-light tracking-tighter text-gray-900">
 			Go’s unofficial No. 1 fan
 		</h2>
 		<h3
-			class="animate-entrance fraunces font-light tracking-tighter text-slate-500"
+			class="animate-entrance fraunces mb-13 text-5xl font-light tracking-tighter text-slate-500"
 		>
 			About me
 		</h3>
@@ -70,6 +70,26 @@ import { Image } from "astro:assets";
 </Section>
 
 <style>
+@reference "@/styles/global.css";
+
+.about-copy {
+	& p + p {
+		margin-top: 1.25em;
+	}
+
+	& p:not(:last-child) {
+		margin-bottom: 1.25em;
+	}
+
+	& strong {
+		@apply font-semibold text-gray-900;
+	}
+
+	& :global(a) {
+		@apply font-medium text-sky-600 underline;
+	}
+}
+
 .animate-entrance {
 	--entrance-offset: -0.75em;
 	animation: text-entrance 300ms linear both;

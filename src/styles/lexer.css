@@ -1,9 +1,8 @@
+@import "./animation-controls.css";
+@reference "./global.css";
+
 :root {
 	--command-letter-lenght: 12px;
-}
-
-@theme {
-	--color-orange-char: oklch(0.55 0.15 35);
 }
 
 @property --command-anchor-name {
@@ -40,10 +39,6 @@
 			0.15
 		);
 	}
-}
-
-.lexer-buttons > button {
-	@apply p-1 transition-colors cursor-pointer text-slate-600 rounded-lg hover:bg-slate-200;
 }
 
 .command-anchor > :first-child {

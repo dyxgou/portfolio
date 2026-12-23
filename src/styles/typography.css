@@ -1,0 +1,24 @@
+@reference "./global.css";
+@plugin "@tailwindcss/typography";
+
+@layer components {
+  .prose {
+    @apply prose;
+  }
+}
+
+.prose-settings {
+  @apply md:prose-lg lg:prose-xl md:prose-code:text-lg md:prose-code:leading-8;
+}
+
+.prose-settings-md {
+  @apply prose;
+  @apply md:prose-code:text-base md:prose-code:leading-7 md:prose-code:max-w-prose md:prose-code:text-gray-700;
+}
+
+.prose-settings,
+.prose-settings-md {
+  @apply prose-strong:text-slate-900 prose-a:text-sky-600 prose-h3:font-light;
+  @apply prose-code:before:content-[''] prose-code:after:content-[''];
+  @apply prose-pre:rounded-t-none prose-pre:mt-0;
+}
