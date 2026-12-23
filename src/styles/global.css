@@ -24,6 +24,7 @@
   --color-grey: #ededed;
   --animate-ping-fire: ping-fire 600ms cubic-bezier(1, 0.58, 0.9, 0.47) infinite
     alternate;
+  --animate-y-bounce: y-bounce 1s infinite;
 }
 
 html {
@@ -222,5 +223,17 @@ html {
     & > svg {
       @apply -rotate-135 group-hover:-rotate-180;
     }
+  }
+}
+
+@keyframes y-bounce {
+  0%,
+  100% {
+    transform: translateX(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
   }
 }

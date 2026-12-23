@@ -1,10 +1,12 @@
 ---
 import { CONTACT_ME_ID } from "@/components/ContactMe/links";
+import Arrow from "@/assets/Arrow.astro";
 ---
 
 <a
 	href={`#${CONTACT_ME_ID}`}
-	class="pointer-events-auto mt-7 inline-flex min-h-11 items-center rounded-[10px] bg-life-ink px-5 font-(family-name:--font-inter) text-sm font-semibold text-white motion-safe:transition-colors hover:bg-life-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-life-ink"
+	class="inter flex items-center gap-4 w-fit mt-5 font-bold text-sm text-white bg-life-ink pointer-events-auto rounded-xl p-4"
 >
-	Contact me
+	<Arrow class="size-4 rotate-90 not-motion-reduce:animate-y-bounce" />
+	<span> Contact Me </span>
 </a>
