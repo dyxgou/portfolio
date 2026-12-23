@@ -120,15 +120,6 @@ html {
   }
 }
 
-.bg-dots {
-  background-image: url("/icons/dots.svg");
-  background-repeat: repeat;
-  background-size: 32px;
-  opacity: 0.2;
-  mix-blend-mode: overlay;
-  filter: invert(1);
-}
-
 .animate-card {
   animation: animate-card linear;
   animation-timeline: view();
