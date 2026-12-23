@@ -1,77 +1,101 @@
 ---
 import Arrow from "@/assets/Arrow.astro";
-import Check from "@/assets/Check.astro";
-import Copy from "@/assets/Copy.astro";
+import Mail from "@/assets/Mail.astro";
+import { Image } from "astro:assets";
 import { email, github, linkedin } from "./links";
 ---
 
 <div class="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
-	<button
-		type="button"
-		data-copy-contact
-		hidden
-		class="email-action group"
-	>
-		<span aria-hidden="true" class="group-data-copied:hidden [&>svg]:size-5"><Copy /></span>
-		<Check class="hidden size-5 group-data-copied:block" />
-		<span aria-live="polite">Copy email</span>
-	</button>
-	<a data-contact-email href={`mailto:${email}`} class="email-action">Email me</a>
-	<div class="flex gap-7 text-sm font-semibold">
-		{[{ label: "LinkedIn", href: linkedin }, { label: "GitHub", href: github }].map(({ label, href }) => (
-			<a
-				href={href}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex min-h-11 items-center gap-1 underline-offset-4 hover:underline"
-			>
-				{label}
-				<Arrow class="size-4 -rotate-45" />
-			</a>
-		))}
+	<div class="group flex gap-4">
+		<button
+			id="copy-email-btn"
+			data-email-copied={false}
+			class="email-copy px-4 email-action"
+		>
+			<Image
+				id="copy-icon"
+				src="/icons/copy.svg"
+				alt="check"
+				width={24}
+				height={24}
+			/>
+			<Image
+				id="check-icon"
+				src="/icons/check.svg"
+				alt="copy"
+				width={24}
+				height={24}
+			/>
+		</button>
+
+		<a
+			class="w-40 email-action"
+			href=`mailto:${email}`
+			rel="noopener noreferrer"
+		>
+			<Mail class="size-5" />
+			<span> Email me </span>
+		</a>
 	</div>
+
+	<a
+		class="inline-flex min-h-11 items-center gap-1 underline-offset-4 hover:underline"
+		target="_blank"
+		rel="noopener noreferrer"
+		href={linkedin}
+	>
+		LinkedIn <Arrow class="size-4 -rotate-45" />
+	</a>
+	<a
+		class="inline-flex min-h-11 items-center gap-1 underline-offset-4 hover:underline"
+		href={github}
+		target="_blank"
+		rel="noopener noreferrer"
+	>
+		GitHub <Arrow class="size-4 -rotate-45" />
+	</a>
 </div>
 
 <script>
+const copyEmailBtn = document.querySelector("#copy-email-btn");
+const EMAIL_COPIED_ATTR = "data-email-copied";
 import { email } from "./links";
 
-const copyButton = document.querySelector<HTMLButtonElement>("[data-copy-contact]");
-const address = document.querySelector<HTMLAnchorElement>("[data-contact-email]");
-const label = copyButton?.querySelector("[aria-live]");
+copyEmailBtn?.addEventListener("click", async (e) => {
+	e.preventDefault();
 
-if (copyButton && label && address) {
-	address.hidden = true;
-	copyButton.hidden = false;
-	let timer: number;
-	copyButton.addEventListener("click", async () => {
-		window.clearTimeout(timer);
-		try {
-			await navigator.clipboard.writeText(email);
-			copyButton.toggleAttribute("data-copied", true);
-			label.textContent = "Copied!";
-			timer = window.setTimeout(() => {
-				copyButton.removeAttribute("data-copied");
-				label.textContent = "Copy email";
-			}, 2000);
-		} catch {
-			copyButton.hidden = true;
-			address.textContent = email;
-			address.classList.remove("email-action");
-			address.hidden = false;
-			address.focus();
-		}
-	});
-}
+	await navigator.clipboard.writeText(email);
+
+	copyEmailBtn.setAttribute(EMAIL_COPIED_ATTR, String(true));
+});
 </script>
 
 <style>
 @reference "@/styles/global.css";
 
 .email-action {
-	@apply inline-flex min-h-11 w-40 cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-life-paper text-sm font-semibold text-life-ink hover:bg-life-grid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-life-paper;
+	@apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-life-paper text-sm font-semibold text-life-ink hover:bg-life-grid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-life-paper;
 }
 
-[data-contact-email]:not(.email-action) {
-	@apply inline-flex min-h-11 select-all items-center text-sm underline underline-offset-4;
+.email-copy {
+	@apply isolate relative;
+
+	& > #copy-icon {
+		@apply transition-opacity duration-300 ease-out;
+	}
+
+	& > #check-icon {
+		@apply transition-opacity duration-300 delay-100 ease-out opacity-0 absolute;
+	}
+}
+
+.email-copy[data-email-copied="true"] {
+	& > #copy-icon {
+		@apply opacity-0;
+	}
+
+	& > #check-icon {
+		@apply opacity-100;
+	}
 }
 </style>
