@@ -1,3 +1,7 @@
+---
+import { github, linkedin } from "../ContactMe/links";
+---
+
 <header
 	class="pointer-events-none relative flex flex-wrap items-center justify-between gap-x-4 mx-3 sm:mx-5 inter text-sm text-life-secondary mt-2 md:mt-4"
 >
@@ -10,7 +14,7 @@
 			<li>
 				<a
 					class="inline-flex min-h-11 items-center hover:underline"
-					href="https://github.com/dyxgou"
+					href={github}
 					target="_blank"
 					>GitHub</a
 				>
@@ -18,7 +22,7 @@
 			<li>
 				<a
 					class="inline-flex min-h-11 items-center hover:underline"
-					href="https://www.linkedin.com/in/diego-alejandro-p%C3%A1ez-porras-417357219/"
+					href={linkedin}
 					target="_blank"
 					>LinkedIn</a
 				>

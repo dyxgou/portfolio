@@ -4,219 +4,223 @@
 @import "./infrastructure.css";
 
 :root {
-	--reveal-time: 100ms;
-	--appear-time: 400ms;
+  --reveal-time: 100ms;
+  --appear-time: 400ms;
 }
 
 @theme {
-	--breakpoint-hero: 56.25rem;
-	--color-life-paper: #ffffff;
-	--color-life-ink: #111111;
-	--color-life-secondary: #525252;
-	--color-life-grid: #ebebeb;
-	--color-life-cell: #757575;
-	--color-hero-action: #2f5bea;
-	--color-hero-action-hover: #214acb;
-	--color-background: #262626;
-	--color-default: #0f0f0f;
-	--color-action: #ff5833;
-	--color-technology: #313336;
-	--color-grey: #ededed;
-	--animate-ping-fire: ping-fire 600ms cubic-bezier(1, 0.58, 0.9, 0.47) infinite
-		alternate;
+  --breakpoint-hero: 56.25rem;
+  --color-life-paper: #ffffff;
+  --color-life-ink: #111111;
+  --color-life-secondary: #525252;
+  --color-life-grid: #ebebeb;
+  --color-life-cell: #757575;
+  --color-hero-action: #2f5bea;
+  --color-hero-action-hover: #214acb;
+  --color-background: #262626;
+  --color-default: #0f0f0f;
+  --color-action: #ff5833;
+  --color-technology: #313336;
+  --color-grey: #ededed;
+  --animate-ping-fire: ping-fire 600ms cubic-bezier(1, 0.58, 0.9, 0.47) infinite
+    alternate;
+}
+
+html {
+  @apply not-motion-reduce:scroll-smooth;
 }
 
 .fraunces {
-	font-family: var(--font-fraunces), serif;
-	font-optical-sizing: auto;
-	font-style: normal;
-	font-variation-settings:
-		"SOFT" 50,
-		"WONK" 1;
-	word-wrap: break-word;
-	word-break: break-word;
-	line-height: 1.2;
+  font-family: var(--font-fraunces), serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings:
+    "SOFT" 50,
+    "WONK" 1;
+  word-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.2;
 }
 
 .code {
-	font-family: var(--font-code), monospace;
-	font-optical-sizing: auto;
-	font-weight: 400;
-	font-style: normal;
+  font-family: var(--font-code), monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .inter {
-	font-family: var(--font-inter), sans-serif;
-	font-optical-sizing: auto;
-	font-weight: 400;
-	font-style: normal;
-	word-wrap: break-word;
-	word-break: break-word;
-	line-height: 1.2;
+  font-family: var(--font-inter), sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  word-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.2;
 }
 
 .image-pixelated {
-	image-rendering: pixelated;
+  image-rendering: pixelated;
 }
 
 .rounded-picture {
-	border-radius: 12px 12px 12px 12px / 8px 8px 8px 8px;
+  border-radius: 12px 12px 12px 12px / 8px 8px 8px 8px;
 }
 
 .nav-items > li {
-	@apply transition-colors duration-300 py-1 px-2 cursor-pointer;
+  @apply transition-colors duration-300 py-1 px-2 cursor-pointer;
 }
 
 .nav-items > li:hover {
-	@apply text-[#313336] bg-[#ededed] rounded-md;
+  @apply text-[#313336] bg-[#ededed] rounded-md;
 }
 
 .appear {
-	opacity: 0;
-	translate: 0 -20px;
-	animation-timeline: view();
-	animation-range: entry 80%;
-	animation: var(--appear-time) ease-in forwards appear;
-	animation-delay: var(--reveal-time);
+  opacity: 0;
+  translate: 0 -20px;
+  animation-timeline: view();
+  animation-range: entry 80%;
+  animation: var(--appear-time) ease-in forwards appear;
+  animation-delay: var(--reveal-time);
 }
 
 @keyframes ping-fire {
-	0% {
-		color: var(--color-orange-500);
-		rotate: -5deg;
-	}
+  0% {
+    color: var(--color-orange-500);
+    rotate: -5deg;
+  }
 
-	75%,
-	100% {
-		scale: 1.1;
-		color: var(--color-orange-300);
-		rotate: 5deg;
-	}
+  75%,
+  100% {
+    scale: 1.1;
+    color: var(--color-orange-300);
+    rotate: 5deg;
+  }
 }
 
 @keyframes appear {
-	100% {
-		translate: 0 0;
-		opacity: 1;
-	}
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
 }
 
 @keyframes meteor {
-	0% {
-		transform: rotate(var(--angle)) translateX(0);
-		opacity: 1;
-	}
-	70% {
-		opacity: 1;
-	}
-	100% {
-		transform: rotate(var(--angle)) translateX(-700px);
-		opacity: 0;
-	}
+  0% {
+    transform: rotate(var(--angle)) translateX(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--angle)) translateX(-700px);
+    opacity: 0;
+  }
 }
 
 .bg-dots {
-	background-image: url("/icons/dots.svg");
-	background-repeat: repeat;
-	background-size: 32px;
-	opacity: 0.2;
-	mix-blend-mode: overlay;
-	filter: invert(1);
+  background-image: url("/icons/dots.svg");
+  background-repeat: repeat;
+  background-size: 32px;
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+  filter: invert(1);
 }
 
 .animate-card {
-	animation: animate-card linear;
-	animation-timeline: view();
-	animation-range: entry 50% contain;
+  animation: animate-card linear;
+  animation-timeline: view();
+  animation-range: entry 50% contain;
 }
 
 .slide-in-cards {
-	view-timeline-name: --cards-timeline;
+  view-timeline-name: --cards-timeline;
 
-	& > article[data-slide-direction] {
-		animation: slide-in-card linear forwards;
-		rotate: 10deg;
-		animation-timeline: --cards-timeline;
-		animation-range: entry 0% cover 30%;
-	}
+  & > article[data-slide-direction] {
+    animation: slide-in-card linear forwards;
+    rotate: 10deg;
+    animation-timeline: --cards-timeline;
+    animation-range: entry 0% cover 30%;
+  }
 }
 
 @media (prefers-reduced-transparency: no-preference) {
-	@keyframes slide-in-card {
-		from {
-			transform: translateY(-300%);
-		}
-		to {
-			transform: translateX(0);
-			rotate: -5deg;
-		}
-	}
+  @keyframes slide-in-card {
+    from {
+      transform: translateY(-300%);
+    }
+    to {
+      transform: translateX(0);
+      rotate: -5deg;
+    }
+  }
 }
 
 .prose-settings {
-	@apply md:prose-lg lg:prose-xl prose-strong:text-slate-900 prose-code:before:content-[''] prose-code:after:content-[''] md:prose-code:prose-lg prose-pre:rounded-t-none prose-pre:mt-0 prose-a:text-sky-600 prose-h3:font-light;
+  @apply md:prose-lg lg:prose-xl prose-strong:text-slate-900 prose-code:before:content-[''] prose-code:after:content-[''] md:prose-code:prose-lg prose-pre:rounded-t-none prose-pre:mt-0 prose-a:text-sky-600 prose-h3:font-light;
 }
 
 .prose-settings-md {
-	@apply prose prose-strong:text-slate-900 prose-code:before:content-[''] prose-code:after:content-[''] md:prose-code:prose prose-pre:rounded-t-none prose-pre:mt-0 prose-a:text-sky-600 prose-h3:font-light;
+  @apply prose prose-strong:text-slate-900 prose-code:before:content-[''] prose-code:after:content-[''] md:prose-code:prose prose-pre:rounded-t-none prose-pre:mt-0 prose-a:text-sky-600 prose-h3:font-light;
 }
 
 .content-visibility {
-	content-visibility: visible;
+  content-visibility: visible;
 }
 
 .command-table > tr > td {
-	vertical-align: middle;
+  vertical-align: middle;
 }
 
 .copy-email {
-	position: relative;
-	anchor-name: --email-tooltip;
+  position: relative;
+  anchor-name: --email-tooltip;
 }
 
 .copy-email[data-had-copied="true"] {
-	& > #email-copy-icon {
-		@apply transition-opacity opacity-0;
-	}
+  & > #email-copy-icon {
+    @apply transition-opacity opacity-0;
+  }
 
-	& > #email-check-icon {
-		@apply text-3xl absolute inset-0 translate-y-0 opacity-100;
-	}
+  & > #email-check-icon {
+    @apply text-3xl absolute inset-0 translate-y-0 opacity-100;
+  }
 }
 
 .copy-email::after {
-	content: "Copy Email into Clipboard";
-	@apply absolute text-gray-600 text-sm bg-linear-to-t from-orange-200/50 from-5% to-white to-5% px-1.5 p-2 rounded-sm whitespace-nowrap;
+  content: "Copy Email into Clipboard";
+  @apply absolute text-gray-600 text-sm bg-linear-to-t from-orange-200/50 from-5% to-white to-5% px-1.5 p-2 rounded-sm whitespace-nowrap;
 
-	position-anchor: --email-tooltip;
+  position-anchor: --email-tooltip;
 
-	top: anchor(bottom);
-	left: anchor(center);
+  top: anchor(bottom);
+  left: anchor(center);
 
-	translate: -50% -80px;
-	box-shadow:
-		0 4px 10px rgba(0, 0, 0, 0.08),
-		0 2px 4px rgba(0, 0, 0, 0.04);
+  translate: -50% -80px;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.04);
 
-	opacity: 0;
-	transition:
-		opacity 200ms ease,
-		translate 200ms ease;
-	pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    translate 200ms ease;
+  pointer-events: none;
 }
 
 .copy-email:hover::after {
-	@apply opacity-100;
+  @apply opacity-100;
 }
 
 .link-icon[data-is-prev-link="true"] {
-	@apply text-right flex-row-reverse;
+  @apply text-right flex-row-reverse;
 
-	& > i {
-		@apply -left-4;
+  & > i {
+    @apply -left-4;
 
-		& > svg {
-			@apply -rotate-135 group-hover:-rotate-180;
-		}
-	}
+    & > svg {
+      @apply -rotate-135 group-hover:-rotate-180;
+    }
+  }
 }
