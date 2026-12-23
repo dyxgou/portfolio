@@ -2,10 +2,18 @@ import { Life } from "./life";
 import type { Pattern } from "./parser";
 
 const maxCellSize = 16;
-const gridPadding = 10;
-const generationDelay = 200;
 const editFeedbackDuration = 300;
 const maxPixelRatio = 2;
+
+const defaults = {
+	editable: false,
+	showGrid: false,
+	gridPadding: 10,
+	generationDelay: 200,
+	visibilityThreshold: 0,
+};
+
+type CanvasOptions = typeof defaults;
 type Cell = { x: number; y: number };
 const arrowOffsets: Record<string, readonly [number, number] | undefined> = {
 	ArrowUp: [0, -1],
@@ -29,49 +37,64 @@ export class Canvas {
 	private feedbackTimer: number | undefined;
 	private life: Life;
 	private cellSize = maxCellSize;
+	private pixelRatio = 1;
 	private seedOrigin: Cell | undefined;
 	private hover: Cell | undefined;
 	private edited: Cell | undefined;
 	private cursor: Cell | undefined;
 	private pointerStart: Cell | undefined;
 
-	static mount(board: HTMLCanvasElement, pattern: Pattern) {
-		const context = board.getContext("2d");
-		const hero = board.parentElement;
-		const controls = hero?.querySelector<HTMLElement>("[data-life-controls]");
+	static mount(
+		id: string,
+		pattern: Pattern,
+		options: Partial<CanvasOptions> = {},
+	) {
+		const board = document.querySelector<HTMLCanvasElement>(
+			`[data-life="${id}"]`,
+		);
+		const context = board?.getContext("2d");
+		const container = board?.parentElement;
+		const controls = document.querySelector<HTMLElement>(
+			`[data-life-controls="${id}"]`,
+		);
 		const play = controls?.querySelector<HTMLButtonElement>("[data-life-play]");
 		const reset =
 			controls?.querySelector<HTMLButtonElement>("[data-life-reset]");
-		if (!context || !hero || !controls || !play || !reset) return;
+		if (!board || !context || !container || !controls || !play || !reset)
+			return;
 
-		const canvas = new Canvas(
-			board,
-			context,
-			play,
-			getComputedStyle(hero),
-			pattern,
-		);
-		canvas.bindControls(reset);
+		const canvas = new Canvas(board, context, container, play, pattern, {
+			...defaults,
+			...options,
+		});
+		if (canvas.options.editable) canvas.bindEditing();
+		canvas.bindPlayback(reset);
 		canvas.resize();
 		canvas.syncPlayback();
-		board.tabIndex = 0;
-		controls.hidden = false;
+		controls.toggleAttribute("data-ready", true);
+		return canvas;
 	}
 
 	private constructor(
 		private readonly board: HTMLCanvasElement,
 		private readonly ctx: CanvasRenderingContext2D,
+		private readonly container: HTMLElement,
 		private readonly playButton: HTMLButtonElement,
-		palette: CSSStyleDeclaration,
-		private readonly pattern: Pattern,
+		private pattern: Pattern,
+		private readonly options: CanvasOptions,
 	) {
-		this.life = new Life(
-			pattern.width + gridPadding,
-			pattern.height + gridPadding,
-		);
+		this.life = new Life(pattern.width, pattern.height);
+		const palette = getComputedStyle(board);
+		this.cellColor = palette.color;
 		this.line = palette.getPropertyValue("--color-life-grid");
 		this.ink = palette.getPropertyValue("--color-life-ink");
-		this.cellColor = palette.getPropertyValue("--color-life-cell");
+	}
+
+	setPattern(pattern: Pattern) {
+		if (pattern === this.pattern) return;
+		this.pattern = pattern;
+		this.seedOrigin = undefined;
+		this.resize();
 	}
 
 	private seed() {
@@ -82,11 +105,10 @@ export class Canvas {
 		}
 	}
 
-	private render() {
+	private drawGrid() {
 		const { cellSize } = this;
 		const width = this.life.width * cellSize;
 		const height = this.life.height * cellSize;
-		this.ctx.clearRect(0, 0, this.board.clientWidth, this.board.clientHeight);
 		this.ctx.strokeStyle = this.line;
 		this.ctx.lineWidth = Math.min(1, cellSize / 4);
 		this.ctx.beginPath();
@@ -101,22 +123,41 @@ export class Canvas {
 			this.ctx.lineTo(width, y);
 		}
 		this.ctx.stroke();
+	}
 
-		const inset = Math.min(1.5, cellSize * 0.15);
-		const fillSize = cellSize - inset * 2;
-		this.ctx.fillStyle = this.cellColor;
-		for (let y = 0; y < this.life.height; y++) {
-			for (let x = 0; x < this.life.width; x++) {
-				if (this.life.alive(x, y))
-					this.ctx.fillRect(
-						x * cellSize + inset,
-						y * cellSize + inset,
-						fillSize,
-						fillSize,
-					);
+	private render() {
+		const { cellSize, ctx, life, pixelRatio } = this;
+		const { showGrid } = this.options;
+		ctx.clearRect(0, 0, life.width * cellSize, life.height * cellSize);
+		if (showGrid) this.drawGrid();
+
+		// Snap small, gridless cells to device pixels so the letters stay sharp.
+		const edge = (index: number) =>
+			showGrid
+				? index * cellSize
+				: Math.round(index * cellSize * pixelRatio) / pixelRatio;
+		const inset = showGrid ? Math.min(1.5, cellSize * 0.15) : 0;
+		const gap = showGrid
+			? 2 * inset
+			: Math.floor((cellSize * pixelRatio) / 5) / pixelRatio;
+		ctx.fillStyle = this.cellColor;
+		for (let y = 0; y < life.height; y++) {
+			const top = edge(y);
+			const height = edge(y + 1) - top - gap;
+			for (let x = 0; x < life.width; x++) {
+				if (!life.alive(x, y)) continue;
+				const left = edge(x);
+				ctx.fillRect(
+					left + inset,
+					top + inset,
+					edge(x + 1) - left - gap,
+					height,
+				);
 			}
 		}
 
+		if (!this.options.editable) return;
+		const fillSize = cellSize - gap;
 		this.ctx.strokeStyle = this.ink;
 		for (const point of [this.hover, this.edited, this.cursor]) {
 			if (point)
@@ -130,9 +171,10 @@ export class Canvas {
 	}
 
 	private resize() {
-		const width = this.board.clientWidth;
-		const height = this.board.clientHeight;
+		const width = this.container.clientWidth;
+		const height = this.container.clientHeight;
 		if (!width || !height) return;
+		const { gridPadding } = this.options;
 		const minColumns = this.pattern.width + gridPadding;
 		const minRows = this.pattern.height + gridPadding;
 		this.cellSize = Math.min(maxCellSize, width / minColumns, height / minRows);
@@ -147,8 +189,9 @@ export class Canvas {
 		const scale = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
 		this.board.width = Math.round(width * scale);
 		this.board.height = Math.round(height * scale);
+		this.pixelRatio = this.board.width / width;
 		this.ctx.setTransform(
-			this.board.width / width,
+			this.pixelRatio,
 			0,
 			0,
 			this.board.height / height,
@@ -209,7 +252,7 @@ export class Canvas {
 		this.timer = window.setInterval(() => {
 			this.life.step();
 			this.render();
-		}, generationDelay);
+		}, this.options.generationDelay);
 	}
 
 	private toggleCell(point: Cell) {
@@ -236,7 +279,8 @@ export class Canvas {
 		};
 	}
 
-	private bindControls(resetButton: HTMLButtonElement) {
+	private bindEditing() {
+		this.board.tabIndex = 0;
 		this.board.addEventListener("pointermove", (event) => {
 			const point = this.mouseCell(event);
 			if (point?.x === this.hover?.x && point?.y === this.hover?.y) return;
@@ -302,25 +346,45 @@ export class Canvas {
 			};
 			this.render();
 		});
+	}
+
+	private reset() {
+		window.clearTimeout(this.feedbackTimer);
+		this.edited = undefined;
+		this.seed();
+		this.render();
+	}
+
+	private bindPlayback(resetButton: HTMLButtonElement) {
+		const replay = resetButton.dataset.lifeReset === "replay";
 		this.playButton.addEventListener("click", () => {
 			this.playing = !this.playing;
 			this.syncPlayback();
 		});
 		resetButton.addEventListener("click", () => {
-			window.clearTimeout(this.feedbackTimer);
-			this.edited = undefined;
-			this.seed();
-			this.render();
+			this.reset();
+			if (replay) {
+				this.playing = true;
+				this.syncPlayback();
+			}
 		});
 		this.reducedMotion.addEventListener("change", () => {
-			if (this.reducedMotion.matches) this.playing = false;
+			if (this.reducedMotion.matches) {
+				this.playing = false;
+				if (replay) this.reset();
+			}
 			this.syncPlayback();
 		});
 		document.addEventListener("visibilitychange", () => this.syncPlayback());
-		new ResizeObserver(() => this.resize()).observe(this.board);
-		new IntersectionObserver(([entry]) => {
-			this.visible = entry.isIntersecting;
-			this.syncPlayback();
-		}).observe(this.board);
+		new ResizeObserver(() => this.resize()).observe(this.container);
+		const threshold = this.options.visibilityThreshold;
+		new IntersectionObserver(
+			([entry]) => {
+				this.visible =
+					entry.isIntersecting && entry.intersectionRatio >= threshold;
+				this.syncPlayback();
+			},
+			{ threshold },
+		).observe(this.container);
 	}
 }

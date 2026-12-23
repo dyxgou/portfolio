@@ -8,10 +8,7 @@ const relativeStop = (start: number, stop: number) =>
 	`${((stop - start) / (100 - start)) * 100}%`;
 ---
 
-<canvas
-	data-hero-life
-	tabindex="-1"
-	aria-label="Game of Life. Use the arrow keys to move and Space to toggle a cell."
+<div
 	style={{
 		"--life-top": `${VERTICAL_MASK_START}%`,
 		"--life-left": `${HORIZONTAL_MASK_START}%`,
@@ -25,7 +22,14 @@ const relativeStop = (start: number, stop: number) =>
 		),
 	}}
 	class="life-canvas"
-></canvas>
+>
+	<canvas
+		data-life="hero"
+		tabindex="-1"
+		aria-label="Game of Life. Use the arrow keys to move and Space to toggle a cell."
+		class="absolute inset-0 size-full text-life-cell outline-none"
+	></canvas>
+</div>
 
 <script>
 import { Canvas } from "./canvas";
@@ -41,13 +45,10 @@ const rleFiles = Object.values(
 
 const game = await rleFiles[Math.floor(Math.random() * rleFiles.length)]();
 
-const pattern = parseRle(game);
-
-for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
-	"[data-hero-life]",
-)) {
-	Canvas.mount(canvas, pattern);
-}
+Canvas.mount("hero", parseRle(game), {
+	editable: true,
+	showGrid: true,
+});
 </script>
 
 <style>
@@ -62,7 +63,6 @@ for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
 		transparent,
 		black var(--life-vertical-fade)
 	);
-	outline: none;
 }
 
 /* Matches the hero breakpoint in global.css. */
