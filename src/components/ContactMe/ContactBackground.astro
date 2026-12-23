@@ -21,6 +21,7 @@ const pattern = () => (wide.matches ? desktop : mobile);
 const canvas = Canvas.mount("contact", pattern(), {
 	visibilityThreshold: 0.5,
 	generationDelay: 120,
+	gridPadding: 3,
 });
 wide.addEventListener("change", () => canvas?.setPattern(pattern()));
 </script>
