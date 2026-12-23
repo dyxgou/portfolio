@@ -1,46 +1,57 @@
 ---
 import Section from "@/layouts/Section.astro";
-import Title from "./Title.astro";
-import Projects from "./Projects.astro";
-import Mail from "@/assets/Mail.astro";
-import Galaxy from "./Galaxy.tsx";
+import ContactBackground from "./ContactBackground.astro";
+import ContactLinks from "./ContactLinks.astro";
+import { CONTACT_ME_ID } from "./links.ts";
 ---
 
 <Section class="mb-1">
 	<footer
-		class="bg-black w-full h-svh lg:h-225 relative grid place-items-center"
+		id={CONTACT_ME_ID}
+		class="inter relative isolate grid min-h-svh grid-rows-[1fr_auto] overflow-hidden rounded-3xl bg-life-ink px-5 text-life-paper md:px-10 lg:px-20"
 	>
-		<div style={{ width: "100%", height: "100%", position: "absolute" }}>
-			<Galaxy
-				client:visible
-				density={1.4}
-				glowIntensity={0.58}
-				flareIntensity={0.8}
-				dpr={1}
-				layers={2}
-				starSpeed={0.5}
-				mouseRepulsion
-				clickWarp={false}
-				starColors={["#ffffff", "#ffd9a3", "#a8c8ff"]}
-				twinkleIntensity={0.51}
-			/>
+		<div
+			class="mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-10 py-16"
+		>
+			<ContactBackground />
+			<ContactLinks />
 		</div>
 
-		<Projects />
-
-		<div class="z-10 flex flex-col items-center gap-15">
-			<Title />
-			<a
-				href="mailto:alejandrofullstack@proton.me"
-				class="relative overflow-hidden rounded-xl group bg-gray-100 text-black text-xl text-center w-fit py-2.5 px-5"
-			>
-				<span class="transition-all duration-500 group-hover:blur-xs"
-					>Get in touch</span
+		<div
+			class="mx-auto flex w-full max-w-7xl flex-col-reverse items-center justify-between gap-3 border-t border-life-paper/15 py-5 text-center text-sm text-life-grid sm:flex-row sm:gap-6"
+		>
+			<p class="text-balance leading-relaxed">
+				Made with
+				<svg
+					class="mx-0.5 inline-block h-3 w-3.5 fill-current align-baseline"
+					viewBox="0 0 7 6"
+					role="img"
+					aria-label="love"
 				>
-				<Mail
-					class="transition-transform text-3xl duration-300 absolute inset-0 translate-y-10 m-auto group-hover:translate-y-0"
-				/>
-			</a>
+					<title>Love</title>
+					<path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" />
+				</svg>
+				and inspired by John Horton Conway.
+			</p>
+			<div
+				data-life-controls="contact"
+				class="invisible flex shrink-0 gap-5 data-ready:visible"
+			>
+				<button
+					type="button"
+					data-life-play
+					class="min-h-11 min-w-12 cursor-pointer hover:underline"
+				>
+					Pause
+				</button>
+				<button
+					type="button"
+					data-life-reset="replay"
+					class="min-h-11 cursor-pointer hover:underline"
+				>
+					Replay
+				</button>
+			</div>
 		</div>
 	</footer>
 </Section>

@@ -1,0 +1,26 @@
+<div class="relative aspect-5/4 max-h-[52svh] w-full shrink-0 sm:aspect-3/1">
+	<h2 class="sr-only">Contact me</h2>
+	<canvas
+		data-life="contact"
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-0 size-full text-life-paper"
+	></canvas>
+</div>
+
+<script>
+import { Canvas } from "@/components/Life/canvas";
+import { parseRle } from "@/components/Life/parser";
+import singleLine from "./Games/contact.rle?raw";
+import stacked from "./Games/contact-mobile.rle?raw";
+
+const desktop = parseRle(singleLine);
+const mobile = parseRle(stacked);
+const wide = matchMedia("(min-width: 40rem)");
+const pattern = () => (wide.matches ? desktop : mobile);
+
+const canvas = Canvas.mount("contact", pattern(), {
+	visibilityThreshold: 0.5,
+	generationDelay: 120,
+});
+wide.addEventListener("change", () => canvas?.setPattern(pattern()));
+</script>
