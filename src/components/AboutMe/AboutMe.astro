@@ -60,13 +60,28 @@ import { Image } from "astro:assets";
 		</p>
 	</div>
 
-	<Image
-		class="object-cover object-top h-full min-h-100 w-full aspect-video 2xl:w-2/5 rounded-3xl border-4 border-white shadow-md shadow-black/80"
-		src="/images/me.webp"
-		alt="me"
-		width={450}
-		height={500}
-	/>
+	<picture class="contents">
+		<source
+			media="(56.25rem <= width < 96rem)"
+			srcset="/images/responsive/me-wide-1024.webp 1024w,
+				/images/responsive/me-wide-1440.webp 1440w,
+				/images/me.webp 2623w"
+			sizes="auto, calc(100vw - 11rem)"
+		/>
+		<Image
+			class="object-cover object-top h-full min-h-100 w-full aspect-video 2xl:w-2/5 rounded-3xl border-4 border-white shadow-md shadow-black/80"
+			src="/images/me.webp"
+			srcset="/images/responsive/me-480.webp 480w,
+				/images/responsive/me-768.webp 768w,
+				/images/responsive/me-1024.webp 1024w,
+				/images/responsive/me-1440.webp 1440w,
+				/images/me.webp 2623w"
+			sizes="auto, (min-width: 96rem) 40vw, 100vw"
+			alt="me"
+			width={2623}
+			height={2276}
+		/>
+	</picture>
 </Section>
 
 <style>

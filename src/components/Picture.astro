@@ -3,13 +3,16 @@ import { Image } from "astro:assets";
 
 interface Props {
 	src: string;
+	srcset?: string;
+	sizes?: string;
 	alt: string;
 	size: number;
+	height?: number;
 	loading?: "lazy" | "eager";
 	class?: string;
 }
 
-const { src, alt, size, loading = "lazy", class: classList } = Astro.props;
+const { src, srcset, sizes, alt, size, height = size, loading = "lazy", class: classList } = Astro.props;
 ---
 
 <Image
@@ -19,7 +22,9 @@ const { src, alt, size, loading = "lazy", class: classList } = Astro.props;
 	]}
 	loading={loading}
 	src={src}
+	srcset={srcset}
+	sizes={sizes}
 	alt={alt}
 	width={size}
-	height={size}
+	height={height}
 />

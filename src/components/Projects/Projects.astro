@@ -24,10 +24,15 @@ import Ship from "@/assets/Ship.astro";
 		>
 			<Card
 				featured
-				src="/images/redis.webp"
+				src="/images/responsive/redis-768.webp"
+				srcset="/images/responsive/redis-480.webp 480w,
+					/images/responsive/redis-768.webp 768w,
+					/images/responsive/redis-1024.webp 1024w"
+				sizes="auto, (min-width: 56.25rem) min(40vw, 30rem), 100vw"
 				href="/projects/redis"
 				alt="redis"
-				size={800}
+				size={768}
+				height={432}
 				title="Building a Redis Clone in Go"
 				summary="I built an in-memory database from scratch. Follow a command from the TCP connection through RESP decoding and execution."
 			/>
@@ -39,10 +44,16 @@ import Ship from "@/assets/Ship.astro";
 				<MonkeyPreview slot="preview" />
 			</Card>
 			<Card
-				src="/images/learning.webp"
+				src="/images/responsive/learning-768.webp"
+				srcset="/images/responsive/learning-480.webp 480w,
+					/images/responsive/learning-768.webp 768w,
+					/images/responsive/learning-1024.webp 1024w,
+					/images/responsive/learning-1440.webp 1440w"
+				sizes="auto, (min-width: 56.25rem) min(50vw, 37.5rem), 100vw"
 				href="/projects/learning"
 				alt="My Learning"
-				size={800}
+				size={768}
+				height={432}
 				title="My Learning"
 				summary="I built a platform that helps local schools manage grades and generate report cards instantly. It cut grade entry from a day per subject to about an hour for all subjects."
 			/>
