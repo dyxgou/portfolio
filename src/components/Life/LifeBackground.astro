@@ -35,15 +35,15 @@ const relativeStop = (start: number, stop: number) =>
 import { Canvas } from "./canvas";
 import { parseRle } from "./parser";
 
-const rleFiles = Object.values(
+const games = Object.values(
 	import.meta.glob<string>("./Games/*.rle", {
 		query: "?raw",
 		import: "default",
-		eager: false,
+		eager: true,
 	}),
 );
 
-const game = await rleFiles[Math.floor(Math.random() * rleFiles.length)]();
+const game = games[Math.floor(Math.random() * games.length)];
 
 Canvas.mount("hero", parseRle(game), {
 	editable: true,
