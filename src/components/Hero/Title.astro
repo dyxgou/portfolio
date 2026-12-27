@@ -1,16 +1,20 @@
 ---
 import Ship from "@/assets/Ship.astro";
+import { getTranslations } from "@/i18n";
+
+const { hero } = getTranslations(Astro.currentLocale);
 ---
 
 <div class="text-start text-life-ink">
 	<p
 		class="pointer-events-auto group inline-flex min-h-7 gap-3 fraunces text-3xl leading-tight font-light"
 	>
-		Hey, I’m Alejandro.
+		{hero.greeting}
 		<Ship />
 	</p>
 
 	<h1
+		lang="en"
 		class="title-entrance pointer-events-auto mt-3 w-fit fraunces text-5xl hero:text-5xl xl:text-6xl 2xl:text-7xl leading-tight tracking-tight"
 	>
 		Forward Deployed
@@ -34,7 +38,7 @@ import Ship from "@/assets/Ship.astro";
 	<p
 		class="pointer-events-auto mt-5 w-fit inter text-lg leading-normal text-pretty text-life-secondary"
 	>
-		I’m obsessed with how things work.
+		{hero.description}
 	</p>
 </div>
 

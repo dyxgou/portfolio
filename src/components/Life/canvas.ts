@@ -247,7 +247,8 @@ export class Canvas {
 
 	private syncPlayback() {
 		window.clearInterval(this.timer);
-		this.playButton.textContent = this.playing ? "Pause" : "Play";
+		const { play = "Play", pause = "Pause" } = this.playButton.dataset;
+		this.playButton.textContent = this.playing ? pause : play;
 		if (!this.playing || !this.visible || document.hidden) return;
 		this.timer = window.setInterval(() => {
 			this.life.step();

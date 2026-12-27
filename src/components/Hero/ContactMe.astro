@@ -1,6 +1,9 @@
 ---
 import { CONTACT_ME_ID } from "@/components/ContactMe/links";
 import Arrow from "@/assets/Arrow.astro";
+import { getTranslations } from "@/i18n";
+
+const { hero } = getTranslations(Astro.currentLocale);
 ---
 
 <a
@@ -8,5 +11,5 @@ import Arrow from "@/assets/Arrow.astro";
 	class="inter flex items-center gap-4 w-fit mt-5 font-bold text-sm text-white bg-life-ink pointer-events-auto rounded-xl p-4"
 >
 	<Arrow class="size-4 rotate-90 not-motion-reduce:animate-y-bounce" />
-	<span> Contact Me </span>
+	<span>{hero.contact}</span>
 </a>

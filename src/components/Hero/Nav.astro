@@ -1,5 +1,13 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getTranslations } from "@/i18n";
 import { github, linkedin } from "../ContactMe/links";
+
+const { hero } = getTranslations(Astro.currentLocale);
+const lang =
+	Astro.currentLocale === "es"
+		? { locale: "en", label: "English", flag: "🇺🇸" }
+		: { locale: "es", label: "Español", flag: "🇪🇸" };
 ---
 
 <header
@@ -7,10 +15,10 @@ import { github, linkedin } from "../ContactMe/links";
 >
 	<span>Colombia 🇨🇴</span>
 	<nav
-		aria-label="Profile links"
-		class="pointer-events-auto rounded-sm bg-life-paper sm:px-4"
+		aria-label={hero.links}
+		class="pointer-events-auto rounded-sm bg-life-paper max-sm:grow sm:pl-4"
 	>
-		<ul class="flex flex-wrap gap-x-7 sm:gap-x-9">
+		<ul class="flex flex-wrap items-center justify-between gap-x-4 sm:gap-x-9">
 			<li>
 				<a
 					class="inline-flex min-h-11 items-center hover:underline"
@@ -32,8 +40,20 @@ import { github, linkedin } from "../ContactMe/links";
 					class="inline-flex min-h-11 items-center hover:underline"
 					href="/CV Alejandro Paez.pdf"
 					target="_blank"
-					>Resume</a
+					>{hero.resume}</a
 				>
+			</li>
+			<li>
+				<a
+					class="inline-flex size-11 items-center justify-center rounded-sm text-xl hover:bg-life-grid"
+					href={getRelativeLocaleUrl(lang.locale)}
+					hreflang={lang.locale}
+					lang={lang.locale}
+					title={lang.label}
+				>
+					<span aria-hidden="true">{lang.flag}</span>
+					<span class="sr-only">{lang.label}</span>
+				</a>
 			</li>
 		</ul>
 	</nav>

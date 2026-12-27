@@ -1,4 +1,8 @@
 ---
+import { getTranslations } from "@/i18n";
+
+const { life } = getTranslations(Astro.currentLocale);
+
 const HORIZONTAL_MASK_START = 43;
 const HORIZONTAL_MASK_OPAQUE = 67;
 const VERTICAL_MASK_START = 62;
@@ -26,7 +30,7 @@ const relativeStop = (start: number, stop: number) =>
 	<canvas
 		data-life="hero"
 		tabindex="-1"
-		aria-label="Game of Life. Use the arrow keys to move and Space to toggle a cell."
+		aria-label={life.keyboard}
 		class="absolute inset-0 size-full text-life-cell outline-none"
 	></canvas>
 </div>
