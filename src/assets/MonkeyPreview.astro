@@ -1,4 +1,8 @@
 ---
+interface Props {
+	label: string;
+}
+
 const source = `let fibonacci = fn(x) {
   if (x < 2) {
     return x;
@@ -14,7 +18,7 @@ print(fibonacci(10));`;
 	class="monkey-preview block aspect-video w-full rounded-lg bg-life-paper text-life-ink"
 	viewBox="0 0 640 360"
 	role="img"
-	aria-label="Monkey evaluates fibonacci(10) by adding fibonacci(9) and fibonacci(8). The result is 34 plus 21, or 55."
+	aria-label={Astro.props.label}
 	fill="currentColor"
 >
 	<g class="code" transform="translate(20 22)" font-size="20">

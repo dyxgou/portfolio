@@ -16,4 +16,26 @@ export const es = {
 		keyboard:
 			"Juego de la Vida. Usa las flechas para moverte y la barra espaciadora para activar o desactivar una célula.",
 	},
+	projects: {
+		heading: "Artículos sobre mis proyectos",
+		featured: "Artículo destacado",
+		read: "Leer artículo",
+		redis: {
+			title: "Construyendo un clon de Redis en Go",
+			summary:
+				"Desarrollé una base de datos en memoria desde cero. Te muestro cómo recibe un comando por TCP, lo decodifica con el protocolo RESP y lo ejecuta.",
+		},
+		monkey: {
+			title: "Construyendo el lenguaje de programación Monkey",
+			summary:
+				"Una introducción a Monkey, un lenguaje de programación que construí desde cero.",
+		},
+		monkeyPreview:
+			"Monkey calcula fibonacci(10) sumando fibonacci(9) y fibonacci(8). El resultado es 34 más 21, es decir, 55.",
+		learning: {
+			title: "My Learning",
+			summary:
+				"Desarrollé una plataforma para que los colegios de mi región puedan registrar notas y generar boletines al instante. Antes, ingresar las notas tomaba un día por materia. Ahora toma alrededor de una hora para todas.",
+		},
+	},
 } satisfies typeof en;

@@ -14,4 +14,26 @@ export const en = {
 		keyboard:
 			"Game of Life. Use the arrow keys to move and Space to toggle a cell.",
 	},
+	projects: {
+		heading: "Project Articles",
+		featured: "Featured Article",
+		read: "Read article",
+		redis: {
+			title: "Building a Redis Clone in Go",
+			summary:
+				"I built an in-memory database from scratch. Follow a command from the TCP connection through RESP decoding and execution.",
+		},
+		monkey: {
+			title: "Building the Monkey Programming Language",
+			summary:
+				"An introduction to Monkey, a programming language built from the ground up.",
+		},
+		monkeyPreview:
+			"Monkey evaluates fibonacci(10) by adding fibonacci(9) and fibonacci(8). The result is 34 plus 21, or 55.",
+		learning: {
+			title: "My Learning",
+			summary:
+				"I built a platform that helps local schools manage grades and generate report cards instantly. It cut grade entry from a day per subject to about an hour for all subjects.",
+		},
+	},
 };

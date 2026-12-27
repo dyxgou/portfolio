@@ -2,6 +2,7 @@
 import type { ComponentProps } from "astro/types";
 import Arrow from "@/assets/Arrow.astro";
 import Picture from "../Picture.astro";
+import { getTranslations } from "@/i18n";
 
 type Props = {
 	title: string;
@@ -13,6 +14,7 @@ type Props = {
 } & (ComponentProps<typeof Picture> | { src?: never });
 
 const { title, summary, href, featured = false, ...picture } = Astro.props;
+const { projects } = getTranslations(Astro.currentLocale);
 ---
 
 <article
@@ -21,7 +23,8 @@ const { title, summary, href, featured = false, ...picture } = Astro.props;
 >
 	<a
 		href={href}
-		aria-label={`Read article: ${title}`}
+		hreflang="en"
+		aria-label={`${projects.read}: ${title}`}
 		class="card-link grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-xl border border-life-grid bg-life-paper text-life-ink"
 	>
 		<div class="grid items-center bg-life-grid/40 p-2 sm:p-4">
@@ -37,7 +40,7 @@ const { title, summary, href, featured = false, ...picture } = Astro.props;
 		<div class="card-copy flex min-w-0 flex-col items-start gap-2 p-6">
 			{featured && (
 				<span class="text-xs font-semibold tracking-wide text-life-secondary">
-					Featured Article
+					{projects.featured}
 				</span>
 			)}
 			<h3 class="card-title fraunces text-balance font-light tracking-tight">
@@ -49,7 +52,7 @@ const { title, summary, href, featured = false, ...picture } = Astro.props;
 			<span
 				class="card-action mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold underline decoration-transparent underline-offset-4 group-hover:text-hero-action"
 			>
-				Read article
+				{projects.read}
 				<Arrow
 					class="size-4 mr-4 transition-transform duration-300 -rotate-45 group-hover:rotate-0"
 				/>

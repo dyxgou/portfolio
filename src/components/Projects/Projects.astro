@@ -3,6 +3,9 @@ import Section from "@/layouts/Section.astro";
 import Card from "./Card.astro";
 import MonkeyPreview from "@/assets/MonkeyPreview.astro";
 import Ship from "@/assets/Ship.astro";
+import { getTranslations } from "@/i18n";
+
+const { projects } = getTranslations(Astro.currentLocale);
 ---
 
 <Section class="reveal">
@@ -14,7 +17,7 @@ import Ship from "@/assets/Ship.astro";
 			<h2
 				class="fraunces flex items-center gap-3 text-[2rem] font-light tracking-tight text-life-ink sm:text-[2.5rem]"
 			>
-				Project Articles
+				{projects.heading}
 				<Ship />
 			</h2>
 		</header>
@@ -33,15 +36,10 @@ import Ship from "@/assets/Ship.astro";
 				alt="redis"
 				size={768}
 				height={432}
-				title="Building a Redis Clone in Go"
-				summary="I built an in-memory database from scratch. Follow a command from the TCP connection through RESP decoding and execution."
+				{...projects.redis}
 			/>
-			<Card
-				href="/projects/language"
-				title="Building the Monkey Programming Language"
-				summary="An introduction to Monkey, a programming language built from the ground up."
-			>
-				<MonkeyPreview slot="preview" />
+			<Card href="/projects/language" {...projects.monkey}>
+				<MonkeyPreview slot="preview" label={projects.monkeyPreview} />
 			</Card>
 			<Card
 				src="/images/responsive/learning-768.webp"
@@ -54,8 +52,7 @@ import Ship from "@/assets/Ship.astro";
 				alt="My Learning"
 				size={768}
 				height={432}
-				title="My Learning"
-				summary="I built a platform that helps local schools manage grades and generate report cards instantly. It cut grade entry from a day per subject to about an hour for all subjects."
+				{...projects.learning}
 			/>
 		</section>
 	</main>
