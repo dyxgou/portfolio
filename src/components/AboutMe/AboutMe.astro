@@ -2,6 +2,9 @@
 import Section from "@/layouts/Section.astro";
 import ExternalLink from "@/components/Articles/ExternalLink.astro";
 import { Image } from "astro:assets";
+import { getTranslations } from "@/i18n";
+
+const { about } = getTranslations(Astro.currentLocale);
 ---
 
 <Section
@@ -13,12 +16,12 @@ import { Image } from "astro:assets";
 		<h2
 			class="animate-entrance fraunces text-5xl font-light tracking-tighter text-gray-900"
 		>
-			Go’s unofficial No. 1 fan
+			{about.headline}
 		</h2>
 		<h3
 			class="animate-entrance fraunces mb-13 text-5xl font-light tracking-tighter text-slate-500"
 		>
-			About me
+			{about.heading}
 		</h3>
 
 		<p>
@@ -62,7 +65,7 @@ import { Image } from "astro:assets";
 		</p>
 	</div>
 
-	<picture>
+	<picture class="contents">
 		<source
 			media="(56.25rem <= width < 96rem)"
 			srcset="

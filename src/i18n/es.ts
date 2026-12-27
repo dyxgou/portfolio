@@ -38,4 +38,15 @@ export const es = {
 				"Desarrollé una plataforma para que los colegios de mi región puedan registrar notas y generar boletines al instante. Antes, ingresar las notas tomaba un día por materia. Ahora toma alrededor de una hora para todas.",
 		},
 	},
+	about: {
+		headline: "El fan n.º 1 de Go (no oficial)",
+		heading: "Sobre mí",
+	},
+	experience: {
+		heading: "Experiencia",
+		framework: "Forward Deployed Engineer en Framework",
+		freelance: "Desarrollador de software independiente",
+		tutor: "Tutor particular de programación",
+		present: "Actualidad",
+	},
 } satisfies typeof en;

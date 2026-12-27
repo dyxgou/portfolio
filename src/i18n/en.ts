@@ -36,4 +36,15 @@ export const en = {
 				"I built a platform that helps local schools manage grades and generate report cards instantly. It cut grade entry from a day per subject to about an hour for all subjects.",
 		},
 	},
+	about: {
+		headline: "Go’s unofficial No. 1 fan",
+		heading: "About me",
+	},
+	experience: {
+		heading: "Experience",
+		framework: "Forward Deployed Engineer at Framework",
+		freelance: "Freelance Software Developer",
+		tutor: "Private Programming Tutor",
+		present: "Present",
+	},
 };
