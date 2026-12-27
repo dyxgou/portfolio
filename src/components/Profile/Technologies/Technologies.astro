@@ -4,6 +4,9 @@ import OrbitStars from "./OrbitStars.astro";
 import TechnologyDetails from "./TechnologyDetails.astro";
 import { technologies } from "./technologies";
 import { Image } from "astro:assets";
+import { getTranslations } from "@/i18n";
+
+const { stack } = getTranslations(Astro.currentLocale);
 ---
 
 <section
@@ -15,7 +18,7 @@ import { Image } from "astro:assets";
 		id="stack-title"
 		class="fraunces mb-8 text-4xl font-light tracking-tighter md:text-5xl"
 	>
-		My stack
+		{stack.heading}
 	</h2>
 
 	<div class="stage">
@@ -49,10 +52,16 @@ import { Image } from "astro:assets";
 	</div>
 
 	<div class="controls">
-		<button type="button" data-previous aria-label="Previous technology">
+		<button type="button" data-previous aria-label={stack.previous}>
 			<Arrow class="size-5 rotate-180" />
 		</button>
-		<button type="button" data-playback aria-label="Pause orbit">
+		<button
+			type="button"
+			data-playback
+			data-play={stack.play}
+			data-pause={stack.pause}
+			aria-label={stack.pause}
+		>
 			<svg
 				aria-hidden="true"
 				viewBox="0 0 16 16"
@@ -63,10 +72,10 @@ import { Image } from "astro:assets";
 				<path class="play" d="M3 1l11 7-11 7z"></path>
 			</svg>
 		</button>
-		<button type="button" data-next aria-label="Next technology">
+		<button type="button" data-next aria-label={stack.next}>
 			<Arrow class="size-5" />
 		</button>
-		<p class="ml-3 text-sm text-life-secondary">Drag to rotate</p>
+		<p class="ml-3 text-sm text-life-secondary">{stack.drag}</p>
 	</div>
 </section>
 

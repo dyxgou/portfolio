@@ -49,4 +49,43 @@ export const es = {
 		tutor: "Tutor particular de programación",
 		present: "Actualidad",
 	},
+	stack: {
+		heading: "Mi stack tecnológico",
+		drag: "Arrastra para girar",
+		website: "Sitio web",
+		redisClone: "Clon de Redis",
+		previous: "Tecnología anterior",
+		next: "Tecnología siguiente",
+		pause: "Pausar la órbita",
+		play: "Reanudar la órbita",
+		descriptions: {
+			golang:
+				"Llevo seis años programando en Go. Cuando quise entender cómo funcionaba Redis, hice mi propia versión en Go.",
+			fiber:
+				"Con Fiber desarrollé la API HTTP que usan los profesores para registrar las notas en My Learning.",
+			laravel:
+				"Laravel Go lleva a Go la forma en que Laravel maneja las rutas, los modelos de datos y las tareas en segundo plano.",
+			docker:
+				"Empaqueté My Learning en una imagen de 30 MB para que los colegios pudieran usar los computadores que ya tenían.",
+			linux:
+				"El núcleo de Linux administra los procesos, la memoria y las conexiones de red del servidor.",
+			github:
+				"Con GitHub Actions puedo compilar el código y ejecutar las pruebas automáticamente en cada pull request.",
+			postgresql:
+				"Una base de datos relacional que permite que varios usuarios actualicen los mismos datos de forma segura.",
+			redis:
+				"¿Qué pasa cuando escribes SET? Seguí el recorrido del comando desde la conexión TCP hasta los datos en memoria.",
+			sqlite:
+				"Cada colegio guarda hasta 100.000 notas en un solo archivo, sin tener que mantener un servidor de bases de datos aparte.",
+			astro:
+				"Con Astro construí este portafolio. Los artículos llegan como HTML y el Juego de la Vida se ejecuta en tu navegador.",
+			nextjs:
+				"En mis clases usaba Next.js y React para explicar qué partes de una aplicación web se ejecutan en el servidor y cuáles en el navegador.",
+			claude:
+				"Un segundo par de ojos en la terminal. Aun así, me tomo el tiempo de leer y entender el código que entrego.",
+			coderabbit:
+				"Revisa los pull requests y señala posibles problemas para que pueda examinarlos con más detalle.",
+			n8n: "Me permite conectar varias API y automatizar tareas repetitivas sin tener que desarrollar un servicio para cada una.",
+		},
+	},
 } satisfies typeof en;

@@ -98,7 +98,8 @@ export class Orbit {
 
 	private setPaused(paused: boolean) {
 		this.root.toggleAttribute("data-paused", paused);
-		this.playback.ariaLabel = paused ? "Play orbit" : "Pause orbit";
+		const { play, pause } = this.playback.dataset;
+		this.playback.ariaLabel = (paused ? play : pause) ?? null;
 	}
 
 	private setOffset(angle: number) {

@@ -1,5 +1,6 @@
 ---
 import Arrow from "@/assets/Arrow.astro";
+import { getTranslations } from "@/i18n";
 import type { technologies } from "./technologies";
 
 interface Props {
@@ -8,7 +9,12 @@ interface Props {
 }
 
 const { technology, selected } = Astro.props;
-const { name, href, description, project } = technology;
+const { name, href, icon } = technology;
+const { stack, projects } = getTranslations(Astro.currentLocale);
+const projectTitles = {
+	redis: stack.redisClone,
+	learning: projects.learning.title,
+};
 ---
 
 <article data-details aria-hidden={!selected}>
@@ -17,12 +23,12 @@ const { name, href, description, project } = technology;
 	</h3>
 	<div class="appear">
 		<p class="mx-auto mt-2 max-w-90 text-base leading-relaxed text-life-secondary">
-			{description}
+			{stack.descriptions[icon]}
 		</p>
 		<div class="mt-4 flex items-center justify-center gap-5 text-sm font-semibold">
-			{project && (
-				<a href={project.href}>
-					{project.title}
+			{"project" in technology && (
+				<a href={`/projects/${technology.project}`} hreflang="en">
+					{projectTitles[technology.project]}
 					<Arrow class="size-4" />
 				</a>
 			)}
@@ -30,9 +36,9 @@ const { name, href, description, project } = technology;
 				href={href}
 				target="_blank"
 				rel="noopener noreferrer"
-				aria-label={`${name} website`}
+				aria-label={`${stack.website}: ${name}`}
 			>
-				Website
+				{stack.website}
 				<Arrow class="size-4 -rotate-45" />
 			</a>
 		</div>
