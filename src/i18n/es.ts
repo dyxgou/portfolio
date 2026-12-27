@@ -12,6 +12,7 @@ export const es = {
 		pause: "Pausar",
 		play: "Reanudar",
 		reset: "Reiniciar",
+		replay: "Repetir",
 		instructions: "Haz clic para activar o desactivar una célula.",
 		keyboard:
 			"Juego de la Vida. Usa las flechas para moverte y la barra espaciadora para activar o desactivar una célula.",
@@ -87,5 +88,14 @@ export const es = {
 				"Revisa los pull requests y señala posibles problemas para que pueda examinarlos con más detalle.",
 			n8n: "Me permite conectar varias API y automatizar tareas repetitivas sin tener que desarrollar un servicio para cada una.",
 		},
+	},
+	contact: {
+		heading: "Contáctame",
+		email: "Escríbeme",
+		copy: "Copiar correo electrónico",
+		copied: "Correo electrónico copiado",
+		madeWith: "Hecho con",
+		love: "amor",
+		inspired: "e inspirado en John Horton Conway.",
 	},
 } satisfies typeof en;

@@ -12,6 +12,7 @@ export const en = {
 		pause: "Pause",
 		play: "Play",
 		reset: "Reset",
+		replay: "Replay",
 		instructions: "Click to toggle a cell.",
 		keyboard:
 			"Game of Life. Use the arrow keys to move and Space to toggle a cell.",
@@ -86,5 +87,14 @@ export const en = {
 				"Automated pull request reviews that flag potential issues for a closer look.",
 			n8n: "A way to connect APIs and automate repetitive tasks without building a separate service for each one.",
 		} satisfies Record<TechnologyId, string>,
+	},
+	contact: {
+		heading: "Contact me",
+		email: "Email me",
+		copy: "Copy email address",
+		copied: "Email address copied",
+		madeWith: "Made with",
+		love: "love",
+		inspired: "and inspired by John Horton Conway.",
 	},
 };

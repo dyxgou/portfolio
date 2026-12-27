@@ -3,26 +3,32 @@ import Arrow from "@/assets/Arrow.astro";
 import Mail from "@/assets/Mail.astro";
 import { Image } from "astro:assets";
 import { email, github, linkedin } from "./links";
+import { getTranslations } from "@/i18n";
+
+const { contact } = getTranslations(Astro.currentLocale);
 ---
 
 <div class="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
 	<div class="group flex gap-4">
 		<button
+			type="button"
 			id="copy-email-btn"
+			aria-label={contact.copy}
+			data-copied-label={contact.copied}
 			data-email-copied={false}
 			class="email-copy px-4 email-action"
 		>
 			<Image
 				id="copy-icon"
 				src="/icons/copy.svg"
-				alt="check"
+				alt=""
 				width={24}
 				height={24}
 			/>
 			<Image
 				id="check-icon"
 				src="/icons/check.svg"
-				alt="copy"
+				alt=""
 				width={24}
 				height={24}
 			/>
@@ -34,7 +40,7 @@ import { email, github, linkedin } from "./links";
 			rel="noopener noreferrer"
 		>
 			<Mail class="size-5" />
-			<span> Email me </span>
+			<span>{contact.email}</span>
 		</a>
 	</div>
 
@@ -57,9 +63,10 @@ import { email, github, linkedin } from "./links";
 </div>
 
 <script>
-const copyEmailBtn = document.querySelector("#copy-email-btn");
-const EMAIL_COPIED_ATTR = "data-email-copied";
 import { email } from "./links";
+
+const copyEmailBtn = document.querySelector<HTMLButtonElement>("#copy-email-btn");
+const EMAIL_COPIED_ATTR = "data-email-copied";
 
 copyEmailBtn?.addEventListener("click", async (e) => {
 	e.preventDefault();
@@ -67,6 +74,7 @@ copyEmailBtn?.addEventListener("click", async (e) => {
 	await navigator.clipboard.writeText(email);
 
 	copyEmailBtn.setAttribute(EMAIL_COPIED_ATTR, String(true));
+	copyEmailBtn.ariaLabel = copyEmailBtn.dataset.copiedLabel ?? null;
 });
 </script>
 

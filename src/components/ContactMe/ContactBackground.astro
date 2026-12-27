@@ -1,7 +1,27 @@
-<div class="relative aspect-5/4 max-h-[52svh] w-full shrink-0 sm:aspect-3/1">
-	<h2 class="sr-only">Contact me</h2>
+---
+import { getTranslations } from "@/i18n";
+import english from "./Games/contact.rle?raw";
+import englishMobile from "./Games/contact-mobile.rle?raw";
+import spanish from "./Games/contact-es.rle?raw";
+
+const { contact } = getTranslations(Astro.currentLocale);
+const patterns: Record<string, { singleLine: string; stacked?: string }> = {
+	en: { singleLine: english, stacked: englishMobile },
+	es: { singleLine: spanish },
+};
+const { singleLine, stacked } =
+	patterns[Astro.currentLocale ?? "en"] ?? patterns.en;
+---
+
+<div
+	data-stacked={Boolean(stacked)}
+	class="relative aspect-3/1 max-h-[52svh] w-full shrink-0 max-sm:data-[stacked=true]:aspect-5/4"
+>
+	<h2 class="sr-only">{contact.heading}</h2>
 	<canvas
 		data-life="contact"
+		data-pattern={singleLine}
+		data-mobile-pattern={stacked}
 		aria-hidden="true"
 		class="pointer-events-none absolute inset-0 size-full text-life-paper"
 	></canvas>
@@ -10,18 +30,22 @@
 <script>
 import { Canvas } from "@/components/Life/canvas";
 import { parseRle } from "@/components/Life/parser";
-import singleLine from "./Games/contact.rle?raw";
-import stacked from "./Games/contact-mobile.rle?raw";
 
-const desktop = parseRle(singleLine);
-const mobile = parseRle(stacked);
-const wide = matchMedia("(min-width: 40rem)");
-const pattern = () => (wide.matches ? desktop : mobile);
+const board = document.querySelector<HTMLCanvasElement>('[data-life="contact"]');
+if (board?.dataset.pattern) {
+	const desktop = parseRle(board.dataset.pattern);
+	const mobile = board.dataset.mobilePattern &&
+		parseRle(board.dataset.mobilePattern);
+	const narrow = matchMedia("(width < 40rem)");
+	const pattern = () => (mobile && narrow.matches ? mobile : desktop);
 
-const canvas = Canvas.mount("contact", pattern(), {
-	visibilityThreshold: 0.5,
-	generationDelay: 120,
-	gridPadding: 3,
-});
-wide.addEventListener("change", () => canvas?.setPattern(pattern()));
+	const canvas = Canvas.mount("contact", pattern(), {
+		visibilityThreshold: 0.5,
+		generationDelay: 120,
+		gridPadding: 3,
+	});
+	if (mobile) {
+		narrow.addEventListener("change", () => canvas?.setPattern(pattern()));
+	}
+}
 </script>
