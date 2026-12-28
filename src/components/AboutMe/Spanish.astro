@@ -1,0 +1,71 @@
+---
+import ExternalLink from "@/components/Articles/ExternalLink.astro";
+---
+
+<div class="about-prose">
+	<p>
+		¡Hola! Soy Alejandro, <strong>Forward Deployed Engineer</strong>, con
+		emphasis en desarrollo backend y sistemas distribuidos. Llevo seis años
+		programando en <strong>Go</strong> y, siempre que tengo la oportunidad de
+		elegir con qué lenguaje trabajar, es mi primera opción.
+	</p>
+
+	<p>
+		También soy <strong>cofundador de Framework</strong>, una agencia de
+		marketing en la que lidero el desarrollo de software. Trabajo directamente
+		con nuestros clientes desde la primera conversación hasta el despliegue,
+		encargándome de <strong>entender cómo funciona su negocio</strong>, proponer
+		soluciones y tomar las decisiones de arquitectura que hay detrás de cada una
+		de ellas.
+	</p>
+
+	<p>
+		Tengo una pasión por las matemáticas y una necesidad de entender cómo
+		funcionan las cosas desde sus fundamentos. Esto me ha llevado a desarrollar
+		un <ExternalLink text="clon de Redis" href="/projects/redis" /> desde cero
+		y, más recientemente, a empezar a construir mi propio
+		<ExternalLink
+			text="lenguaje de programación"
+			href="/projects/interpreter"
+		/>. Ambos en Go, por supuesto.
+	</p>
+
+	<p>
+		Soy de los que creen que la
+		<strong>
+			IA llegó para que hagamos mejor nuestro trabajo, no para que sea más
+			fácil.
+		</strong>
+		Soy un poco perfeccionista con el código que entrego y me gusta tomarme el
+		tiempo de entender cómo funciona y decidir por mi cuenta si está listo para
+		pasar a producción. Para mí, en eso consiste tener autonomía como ingeniero.
+	</p>
+	<p>
+		Por último, en mi tiempo libre disfruto estudiar matemáticas, algoritmos y
+		<strong>diseño de sistemas</strong>, y de vez en cuando convencer a mis
+		amigos de que me dejen explicarles lo que sea que haya estado aprendiendo
+		últimamente.
+	</p>
+</div>
+
+<style>
+@reference "@/styles/global.css";
+
+.about-prose {
+	& p + p {
+		margin-top: 1.25em;
+	}
+
+	& p:not(:last-child) {
+		margin-bottom: 1.25em;
+	}
+
+	& strong {
+		@apply font-semibold text-gray-900;
+	}
+
+	& :global(a) {
+		@apply font-medium text-sky-600 underline;
+	}
+}
+</style>

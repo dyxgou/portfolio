@@ -1,0 +1,67 @@
+---
+import ExternalLink from "@/components/Articles/ExternalLink.astro";
+---
+
+<div class="about-prose">
+	<p>
+		Hey! I'm Alejandro, a <strong>Forward Deployed Engineer</strong> with
+		interest in backend development and distributed systems. I've been writing
+		<strong>Go</strong> for six years now, and it's always my language of
+		choice.
+	</p>
+
+	<p>
+		I'm also a <strong>co-founder of Framework</strong>, a marketing agency
+		where I lead software development. I work directly with clients from our
+		first conversation through deployment, taking responsibility for
+		<strong>understanding their business</strong>, proposing solutions, and
+		making the architectural decisions behind them.
+	</p>
+
+	<p>
+		My interest in mathematics and a need to understand how things work at their
+		core have led me to build a
+		<ExternalLink href="/projects/redis" text="Redis Clone" /> from scratch and,
+		more recently, to start working on my own
+		<ExternalLink
+			href="https://github.com/dyxgou/lox"
+			text="programming language"
+		/>, both in Go.
+	</p>
+
+	<p>
+		I do believe that
+		<strong>AI has come to make our work better, not easier.</strong>
+		I’m a bit of a perfectionist about the code I ship. I want to understand how
+		it works and decide for myself whether it’s ready. That’s what agency means
+		to me.
+	</p>
+
+	<p>
+		Also, in my free time, I enjoy studying mathematics, algorithms, and
+		<strong>system design</strong>, and occasionally convincing my friends to
+		sit through an explanation of whatever I've been learning lately.
+	</p>
+</div>
+
+<style>
+@reference "@/styles/global.css";
+
+.about-prose {
+	& p + p {
+		margin-top: 1.25em;
+	}
+
+	& p:not(:last-child) {
+		margin-bottom: 1.25em;
+	}
+
+	& strong {
+		@apply font-semibold text-gray-900;
+	}
+
+	& :global(a) {
+		@apply font-medium text-sky-600 underline;
+	}
+}
+</style>

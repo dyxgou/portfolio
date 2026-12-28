@@ -31,18 +31,20 @@ const { singleLine, stacked } =
 import { Canvas } from "@/components/Life/canvas";
 import { parseRle } from "@/components/Life/parser";
 
-const board = document.querySelector<HTMLCanvasElement>('[data-life="contact"]');
+const board = document.querySelector<HTMLCanvasElement>(
+	'[data-life="contact"]',
+);
 if (board?.dataset.pattern) {
 	const desktop = parseRle(board.dataset.pattern);
-	const mobile = board.dataset.mobilePattern &&
-		parseRle(board.dataset.mobilePattern);
+	const mobile =
+		board.dataset.mobilePattern && parseRle(board.dataset.mobilePattern);
 	const narrow = matchMedia("(width < 40rem)");
 	const pattern = () => (mobile && narrow.matches ? mobile : desktop);
 
 	const canvas = Canvas.mount("contact", pattern(), {
 		visibilityThreshold: 0.5,
 		generationDelay: 120,
-		gridPadding: 3,
+		gridPadding: 10,
 	});
 	if (mobile) {
 		narrow.addEventListener("change", () => canvas?.setPattern(pattern()));

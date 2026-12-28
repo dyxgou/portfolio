@@ -1,7 +1,7 @@
 import { Life } from "./life";
 import type { Pattern } from "./parser";
 
-const maxCellSize = 16;
+const maxCellSize = 20;
 const editFeedbackDuration = 300;
 const maxPixelRatio = 2;
 
