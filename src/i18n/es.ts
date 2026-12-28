@@ -1,6 +1,13 @@
 import type { en } from "./en";
 
 export const es = {
+	meta: {
+		description:
+			"Forward Deployed Engineer (FDE) en Colombia, especializado en Go, desarrollo backend y sistemas distribuidos. Me obsesiona entender cómo funcionan las cosas.",
+		imageAlt:
+			"Presentación del portafolio de Alejandro Páez con los logos de Astro, TypeScript y PostgreSQL.",
+		locale: "es_CO",
+	},
 	hero: {
 		greeting: "Hola, soy Alejandro.",
 		description: "Me obsesiona entender cómo funcionan las cosas.",

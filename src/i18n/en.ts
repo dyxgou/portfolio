@@ -1,6 +1,13 @@
 import type { TechnologyId } from "@/components/Profile/Technologies/technologies";
 
 export const en = {
+	meta: {
+		description:
+			"Forward Deployed Engineer (FDE) based in Colombia, specializing in Go, backend development and distributed systems. Obsessed with how things work.",
+		imageAlt:
+			"Alejandro Páez’s portfolio introduction with the Astro, TypeScript and PostgreSQL logos.",
+		locale: "en_US",
+	},
 	hero: {
 		greeting: "Hey, I’m Alejandro.",
 		description: "I’m obsessed with how things work.",

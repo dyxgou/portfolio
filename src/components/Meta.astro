@@ -1,12 +1,75 @@
-<link rel="canonical" href="https://alejandro.buzz/">
+---
+import { getAbsoluteLocaleUrl } from "astro:i18n";
+import { getTranslations } from "@/i18n";
+import { github, linkedin } from "./ContactMe/links";
 
-<meta property="og:title" content="Alejandro's Portfolio">
-<meta
-	property="og:description"
-	content="I build fast systems, scalable backends, and thoughtful web experiences. Focused on performance, reliability, and real engineering."
->
-<meta property="og:image" content="/banner.webp">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+export interface ArticleMetadata {
+	title: string;
+	description: string;
+}
 
-<meta property="og:url" content="https://alejandro.buzz/">
+interface Props {
+	article?: ArticleMetadata;
+}
+
+const { article } = Astro.props;
+const { meta } = getTranslations(Astro.currentLocale);
+const author = "Alejandro Páez";
+const role = "Forward Deployed Engineer";
+const title = article ? `${article.title} — ${author}` : `${author} — ${role}`;
+const description = article?.description ?? meta.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/banner.webp", Astro.site);
+const english = getAbsoluteLocaleUrl("en");
+const spanish = getAbsoluteLocaleUrl("es");
+const alternate = getTranslations(Astro.currentLocale === "es" ? "en" : "es");
+
+const person = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	"@id": new URL("/#person", Astro.site),
+	name: author,
+	jobTitle: role,
+	description,
+	url: canonical,
+	sameAs: [github, linkedin],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="author" content={author}>
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href={canonical}>
+
+{!article && (
+	<>
+		<link rel="alternate" hreflang="en" href={english} />
+		<link rel="alternate" hreflang="es" href={spanish} />
+		<link rel="alternate" hreflang="x-default" href={english} />
+		<meta property="og:locale:alternate" content={alternate.meta.locale} />
+		<script
+			is:inline
+			type="application/ld+json"
+			set:html={JSON.stringify(person).replaceAll("<", "\\u003c")}
+		/>
+	</>
+)}
+
+<meta property="og:type" content={article ? "article" : "website"}>
+<meta property="og:site_name" content={author}>
+<meta property="og:locale" content={meta.locale}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical.href}>
+<meta property="og:image" content={image.href}>
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content={meta.imageAlt}>
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={image.href}>
+<meta name="twitter:image:alt" content={meta.imageAlt}>

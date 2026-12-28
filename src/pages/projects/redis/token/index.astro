@@ -14,7 +14,10 @@ import TokenNew from "./_components/TokenNew.astro";
 import LinkContainer from "@/components/Articles/Links/LinkContainer.astro";
 ---
 
-<Chapter title="What is a Token?">
+<Chapter
+	title="How Redis Commands Become Tokens"
+	description="Break a Redis SET command into tokens, represent them with a Go struct and practice identifying the token types a lexer needs."
+>
 	<Heading>How we communicate with Redis?</Heading>
 
 	<Prose>
